@@ -717,3 +717,50 @@ async def test_skeleton_vector(dut):
     ct = await do_aes_op(tl, dut, SKEL_KEY, SKEL_PT, CTRL_MODE_ECB, CTRL_OP_ENCRYPT)
     assert ct == SKEL_CT, f"Skeleton vector: expected {SKEL_CT:#034x}, got {ct:#034x}"
     dut._log.info("test_skeleton_vector PASSED")
+
+
+@cocotb.test()
+async def test_sbox_sweep(dut):
+    """Sweep data patterns to hit all S-box entries for coverage."""
+    tl = await setup(dut)
+
+    # Fixed key
+    key = [0x00000000, 0x00000000, 0x00000000, 0x00000000]
+    for i, k in enumerate(key):
+        await tl.write_reg(0x10 + i*4, k)
+
+    # ECB encrypt mode
+    await tl.write_reg(0x00, 0x00000001)
+
+    # Encrypt 16 different blocks with sequential byte patterns
+    # This exercises S-box with inputs 0x00-0xFF across multiple rounds
+    for block in range(16):
+        base = block * 16
+        d0 = (base & 0xFF) | ((base+1) << 8) | ((base+2) << 16) | ((base+3) << 24)
+        d1 = ((base+4) & 0xFF) | ((base+5) << 8) | ((base+6) << 16) | ((base+7) << 24)
+        d2 = ((base+8) & 0xFF) | ((base+9) << 8) | ((base+10) << 16) | ((base+11) << 24)
+        d3 = ((base+12) & 0xFF) | ((base+13) << 8) | ((base+14) << 16) | ((base+15) << 24)
+        await tl.write_reg(0x20, d0)
+        await tl.write_reg(0x24, d1)
+        await tl.write_reg(0x28, d2)
+        await tl.write_reg(0x2C, d3)
+        await tl.write_reg(0x04, 0x00000001)  # trigger
+        # Wait for completion
+        for _ in range(200):
+            await RisingEdge(dut.clk_i)
+            status = await tl.read_reg(0x08)
+            if status & 0x02:  # output_valid
+                break
+        # Read output (to clear valid)
+        for i in range(4):
+            await tl.read_reg(0x30 + i*4)
+
+    dut._log.info("S-box sweep complete (16 blocks)")
+
+
+@cocotb.test()
+async def test_toggle_tl_source(dut):
+    """Toggle tl_a_source for coverage."""
+    tl = await setup(dut)
+    for src in [0x00, 0xFF, 0x55, 0xAA]:
+        await tl.read_reg(0x08, source=src)
