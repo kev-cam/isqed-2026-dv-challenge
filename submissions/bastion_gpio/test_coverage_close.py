@@ -151,3 +151,81 @@ async def test_dir_toggle_all(dut):
     for _ in range(3):
         await RisingEdge(dut.clk_i)
     await tl.read_reg(ADDR_DATA_IN)
+
+
+@cocotb.test()
+async def test_toggle_all_outputs(dut):
+    """Write all-1s then all-0s to every output register for toggle coverage."""
+    tl = await setup(dut)
+    await tl.write_reg(ADDR_DIR, 0xFFFFFFFF)
+    # Toggle DATA_OUT fully
+    await tl.write_reg(ADDR_DATA_OUT, 0xFFFFFFFF)
+    for _ in range(3):
+        await RisingEdge(dut.clk_i)
+    await tl.write_reg(ADDR_DATA_OUT, 0x00000000)
+    for _ in range(3):
+        await RisingEdge(dut.clk_i)
+    # Toggle DIR fully
+    await tl.write_reg(ADDR_DIR, 0x00000000)
+    for _ in range(3):
+        await RisingEdge(dut.clk_i)
+    await tl.write_reg(ADDR_DIR, 0xFFFFFFFF)
+    # Toggle interrupt config registers
+    for addr in [ADDR_EN_RISING, ADDR_EN_FALLING, ADDR_EN_LVLHIGH, ADDR_EN_LVLLOW,
+                 ADDR_INTR_ENABLE]:
+        await tl.write_reg(addr, 0xFFFFFFFF)
+        await tl.write_reg(addr, 0x00000000)
+
+
+@cocotb.test()
+async def test_toggle_all_inputs(dut):
+    """Drive all-1s then all-0s on gpio_i for toggle coverage."""
+    tl = await setup(dut)
+    await tl.write_reg(ADDR_DIR, 0x00000000)
+    dut.gpio_i.value = 0xFFFFFFFF
+    for _ in range(4):
+        await RisingEdge(dut.clk_i)
+    await tl.read_reg(ADDR_DATA_IN)
+    dut.gpio_i.value = 0x00000000
+    for _ in range(4):
+        await RisingEdge(dut.clk_i)
+    await tl.read_reg(ADDR_DATA_IN)
+    # Alternating patterns
+    dut.gpio_i.value = 0xAAAAAAAA
+    for _ in range(4):
+        await RisingEdge(dut.clk_i)
+    await tl.read_reg(ADDR_DATA_IN)
+    dut.gpio_i.value = 0x55555555
+    for _ in range(4):
+        await RisingEdge(dut.clk_i)
+    await tl.read_reg(ADDR_DATA_IN)
+
+
+@cocotb.test()
+async def test_tl_source_toggle(dut):
+    """Toggle all tl_a_source bits for toggle coverage."""
+    tl = await setup(dut)
+    await tl.write_reg(ADDR_DATA_IN, 0, source=0xFF)
+    await tl.read_reg(ADDR_DATA_IN, source=0x00)
+    await tl.read_reg(ADDR_DATA_IN, source=0xAA)
+    await tl.read_reg(ADDR_DATA_IN, source=0x55)
+
+
+@cocotb.test()
+async def test_intr_state_all_bits(dut):
+    """Set and clear every INTR_STATE bit for toggle coverage."""
+    tl = await setup(dut)
+    await tl.write_reg(ADDR_DIR, 0x00000000)
+    # Rising edge on all 32 pins
+    await tl.write_reg(ADDR_EN_RISING, 0xFFFFFFFF)
+    dut.gpio_i.value = 0x00000000
+    for _ in range(4):
+        await RisingEdge(dut.clk_i)
+    dut.gpio_i.value = 0xFFFFFFFF
+    for _ in range(4):
+        await RisingEdge(dut.clk_i)
+    await tl.read_reg(ADDR_INTR_STATE)
+    # Clear all
+    await tl.write_reg(ADDR_INTR_STATE, 0xFFFFFFFF)
+    await tl.read_reg(ADDR_INTR_STATE)
+    await tl.write_reg(ADDR_EN_RISING, 0x00000000)
