@@ -1,0 +1,53 @@
+ranking:
+  - rank: 1
+    bucket_id: 5
+    severity: "critical"
+    rationale: |
+      HMAC-SHA256 produces incorrect digests for multi-block messages (>= 128
+      bytes). This is a data integrity and security bug: any HMAC verification
+      of messages longer than 2 blocks will fail silently, potentially allowing
+      message tampering to go undetected. In a security context (authentication,
+      message integrity), this is a blocking issue. 6 tests affected.
+
+  - rank: 2
+    bucket_id: 2
+    severity: "critical"
+    rationale: |
+      SPI CPHA=1 mode is completely non-functional -- data is sampled on the
+      wrong clock edge, producing garbled receive data for all CPHA=1 transfers.
+      SPI mode 1 (CPOL=0, CPHA=1) and mode 3 (CPOL=1, CPHA=1) are commonly
+      used by many SPI peripherals. This makes half of the SPI modes unusable.
+      6 tests affected. High severity because CPHA=1 devices cannot communicate.
+
+  - rank: 3
+    bucket_id: 4
+    severity: "high"
+    rationale: |
+      GPIO masked output writes are completely broken -- no writes to
+      MASKED_OUT_LOWER or MASKED_OUT_UPPER have any effect. Masked writes are
+      the safe, atomic way to modify individual GPIO pins without read-modify-
+      write races. Without them, concurrent GPIO access from multiple software
+      contexts is unsafe. 8 tests affected (largest cluster). The direct write
+      path may still work as a workaround but loses atomicity guarantees.
+
+  - rank: 4
+    bucket_id: 3
+    severity: "high"
+    rationale: |
+      UART RX oversampling clock drift causes byte corruption for non-power-of-
+      16 baud divisor values. This affects common baud rates where the divisor
+      is not an exact multiple of 16, causing data corruption on the receive
+      path. 7 tests affected. Severity is high because the bug is data-silent
+      (no error flag, just wrong data) for many configurations, making it hard
+      to detect in the field.
+
+  - rank: 5
+    bucket_id: 1
+    severity: "medium"
+    rationale: |
+      Watchdog bark fires one count cycle early (at threshold instead of
+      threshold+1). While this is technically incorrect, the impact is an
+      off-by-one in the watchdog timeout period, which is typically configured
+      with large threshold values where one cycle difference is negligible.
+      The watchdog still functions (it barks, then bites), just slightly early.
+      8 tests affected but low real-world impact. Easy fix (change >= to >).

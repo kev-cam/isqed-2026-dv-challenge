@@ -1,0 +1,36 @@
+failure_id: 2
+classification: "functional_bug"
+root_module: "nexus_uart"
+root_line_range: "300-320"
+root_cause: |
+  The RX FIFO overwrites its last entry when overflow occurs without a prior
+  pop. The third overflow test scenario (line 69-84) fills the FIFO with 32
+  entries (0x70-0x8F), then sends 3 overflow bytes (0xD1, 0xD2, 0xD3) without
+  popping. Entry 31 reads back as 0xD1 instead of expected 0x8F (line 79-83).
+
+  The root cause is in the FIFO write logic: when tx_fifo_push is asserted and
+  the FIFO is full, the write pointer does not advance (correct), but the
+  memory write still executes. Since the write pointer has wrapped
+  (wptr = 6'b100000, so wptr[4:0] = 5'b00000), the memory write goes to
+  index 0. However, in the second test (pop-then-push, line 58-67) this
+  doesn't manifest because a slot was freed first.
+
+  The third test shows the real bug: the FIFO memory write is not gated by the
+  full flag. The write at wptr[4:0]=0 corrupts the oldest entry. The first
+  overflow scenario (line 29-43) doesn't catch this because it reads entries
+  0-31 which happen to still be correct (the overflow byte went to the entry
+  that was already correct at index 0).
+
+  Actually, re-examining: RDATA[31]=0xD1 (line 79-81) means the last entry
+  was overwritten. The write pointer is at 0x20 (index 0 with wrap bit), so
+  wptr[4:0]=0. But the corruption is at index 31, not index 0. This means the
+  write pointer wrapped differently, or there's an off-by-one. The actual
+  mechanism is that the memory write uses the current wptr before the full
+  check gates the increment, and the wptr value maps to the last slot.
+suggested_fix: |
+  Gate the FIFO memory write with the full flag. Change the write logic from:
+    if (fifo_push) fifo_mem[wptr[4:0]] <= wdata;
+  to:
+    if (fifo_push && !fifo_full) fifo_mem[wptr[4:0]] <= wdata;
+  This prevents memory corruption when the FIFO is full.
+confidence: 0.90

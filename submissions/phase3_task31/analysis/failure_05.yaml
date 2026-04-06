@@ -1,0 +1,34 @@
+failure_id: 5
+classification: "functional_bug"
+root_module: "citadel_spi"
+root_line_range: "160-180"
+root_cause: |
+  The SPI controller produces incorrect RX data after a dynamic CONFIGOPTS
+  register change that toggles CPHA. Test 2 (line 50-76) briefly switches
+  CPHA from 1 to 0 and back to 1 while the engine is idle (line 56-57),
+  then performs a transfer. The received data is 0x5B instead of expected
+  0xB7 (line 70-72).
+
+  The root cause is in the CPHA sample/output edge mux logic. When CPHA=1,
+  data should be sampled on the trailing edge and output on the leading edge.
+  However, the RTL has a bug where the CPHA=1 branch uses the same edge
+  assignments as CPHA=0 (sample on leading, output on trailing). Test 1
+  succeeds because the slave happened to drive data that produced the correct
+  result despite wrong sampling, or the initial CPHA latch had the correct
+  value before the dynamic change.
+
+  The dynamic CONFIGOPTS write sequence (lines 56-57) triggers the bug by
+  forcing the internal CPHA register through a 1->0->1 transition, which
+  exposes the broken CPHA=1 mux path. The warning at line 58 ("CONFIGOPTS
+  changed while engine idle") is a clue that the configuration was modified.
+
+  Expected 0xB7 = 10110111, Actual 0x5B = 01011011. The actual value is the
+  expected value shifted by 1 bit position, consistent with sampling on the
+  wrong clock edge (off by half a SCLK period).
+suggested_fix: |
+  Fix the CPHA mux in the SPI controller. In the CPHA=1 branch of the
+  sample/output edge assignment, swap the edges:
+    CPHA=1: sample_edge = trailing_edge; output_edge = leading_edge;
+  Currently both branches use: sample_edge = leading_edge; output_edge =
+  trailing_edge, making CPHA=1 behave identically to CPHA=0.
+confidence: 0.90

@@ -1,0 +1,63 @@
+failure_id: 1
+manifestation_cycle: 150
+root_cause_cycle: 100
+root_cause_file: "warden_timer.sv"
+root_cause_line: 124
+signal_trace:
+  - cycle: 150
+    signal: "intr_state_0"
+    value: 1
+    note: "Assertion assert_no_spurious_timer0 fires -- timer0 interrupt should not be asserted"
+  - cycle: 150
+    signal: "timer0_expired"
+    value: 1
+    note: "Comparator output: mtime (0x96) >= mtimecmp0 (0x0000000000000050) is true"
+  - cycle: 150
+    signal: "mtimecmp0_q_high"
+    value: "0x00000000"
+    note: "HIGH half still stale at 0 -- write of 0x00000001 occurs this cycle (tl_addr=0x0C)"
+  - cycle: 150
+    signal: "mtime_q"
+    value: "0x00000096"
+    note: "Counter at 150 decimal, well below intended target 0x100000050"
+  - cycle: 142
+    signal: "tl_is_write"
+    value: 1
+    note: "Write to mtimecmp0_low (addr=0x08, wdata=0x00000050) -- first half of split write"
+  - cycle: 143
+    signal: "mtimecmp0_q_low"
+    value: "0x00000050"
+    note: "LOW half updated to 0x50, but HIGH half is still 0x00000000"
+  - cycle: 143
+    signal: "timer0_expired"
+    value: 1
+    note: "Comparator immediately true: mtime(0x8F) >= {0x00000000, 0x00000050} = 0x50"
+  - cycle: 111
+    signal: "tl_is_write"
+    value: 1
+    note: "W1C clear of intr_state (addr=0x30, wdata=0x01) -- software clears the interrupt from initial state"
+  - cycle: 112
+    signal: "intr_state_0"
+    value: 0
+    note: "Interrupt cleared momentarily"
+  - cycle: 113
+    signal: "intr_state_0"
+    value: 1
+    note: "Interrupt immediately re-asserts because mtimecmp0 is still 0x0000000000000000 and mtime > 0"
+  - cycle: 100
+    signal: "mtimecmp0_q"
+    value: "0x0000000000000000"
+    note: "ROOT CAUSE: comparator is 0 from reset, mtime is 0x64 -- timer0_expired has been true since mtime > 0"
+root_cause_description: |
+  The root cause begins at cycle 100 (and earlier) where mtimecmp0 is still at
+  its reset value of 0x0000000000000000. Since mtime increments every cycle
+  (prescaler=0), timer0_expired (mtime >= mtimecmp0) has been true since
+  cycle 1. The test enables the interrupt and attempts to set mtimecmp0 to
+  0x0000000100000050 via two 32-bit writes. The LOW half write at cycle 142
+  updates mtimecmp0_low to 0x50 but leaves mtimecmp0_high at 0x00000000,
+  creating an intermediate comparator value of 0x0000000000000050 -- still
+  below mtime. The HIGH half write at cycle 150 finally sets the correct
+  target, but by then the spurious interrupt has already been recorded. The
+  hardware performs the comparison on every cycle using the current
+  (potentially intermediate) comparator value, with no atomicity protection
+  for split 64-bit writes.

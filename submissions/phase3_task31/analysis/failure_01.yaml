@@ -1,0 +1,24 @@
+failure_id: 1
+classification: "testbench_bug"
+root_module: "nexus_uart"
+root_line_range: "450-470"
+root_cause: |
+  The testbench driver computes the expected parity bit incorrectly for bytes
+  with an even number of set bits (even popcount). In EVEN parity mode, the
+  parity bit should be 0 when the data byte has an even popcount, and 1 when
+  it has an odd popcount. The driver sends parity_bit=1 for 0xC3 (popcount=4,
+  even) and 0x55 (popcount=4, even), which is incorrect for even parity.
+  The DUT correctly flags these as parity errors. Bytes that passed (0xA5
+  popcount=4 with parity=0, 0x3C popcount=4 with parity=0, 0xFF popcount=8
+  with parity=0, etc.) happened to have the driver compute the right value by
+  coincidence or a different code path. Examining the failing bytes: 0xC3
+  (parity sent=1, expected=0) at byte 5 (line 58-62) and 0x55 (parity
+  sent=1, expected=0) at byte 6 (line 72-75). The scoreboard error at line 58
+  confirms "Driver sent parity bit: 1" and "DUT flagged parity error
+  unexpectedly" -- the DUT is correct, the driver is wrong.
+suggested_fix: |
+  Fix the testbench parity calculation in the UART driver. The driver should
+  compute parity as: parity_bit = ^data_byte (XOR reduction) for even parity.
+  The bug is likely an inverted condition or off-by-one in the popcount check
+  within the driver's parity generation logic.
+confidence: 0.95

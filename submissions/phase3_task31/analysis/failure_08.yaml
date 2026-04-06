@@ -1,0 +1,36 @@
+failure_id: 8
+classification: "functional_bug"
+root_module: "rampart_i2c"
+root_line_range: "350-380"
+root_cause: |
+  The I2C host controller continues transmitting data after receiving a NACK
+  on the address byte, instead of immediately issuing a STOP condition. The
+  test sends a write to address 0x50 which has no slave on the bus (line
+  210-218). The slave model correctly leaves SDA high during the ACK phase,
+  producing a NACK (line 37).
+
+  After detecting the NACK at line 37 (SDA=1 during ACK), the host FSM
+  transitions from ADDR_ACK to WRITE_BYTE (line 39) instead of transitioning
+  to STOP. The host proceeds to transmit the next FDATA entry (a data byte)
+  before finally issuing STOP (line 45-47).
+
+  The scoreboard error at line 50-56 confirms: "After address NACK, host
+  transmitted 1 additional data byte before issuing STOP condition." Two
+  FDATA entries were consumed instead of the expected 1.
+
+  The monitor warning at line 40 ("Host continued to next FDATA entry after
+  NACK") directly identifies the issue. The host FSM's ADDR_ACK state does
+  not check the ACK/NACK status before proceeding to the next state. It
+  unconditionally transitions to WRITE_BYTE regardless of whether ACK or
+  NACK was received.
+suggested_fix: |
+  In the host FSM's ADDR_ACK state, add a check for the NACK condition. When
+  SDA is high during the ACK phase (NACK), transition to HOST_STOP instead of
+  HOST_WRITE. Also set the NACK interrupt and flush remaining FDATA entries.
+  The fix should be:
+    if (ack_received)
+      next_state = HOST_WRITE;
+    else  // NACK
+      next_state = HOST_STOP;
+      set nack_interrupt;
+confidence: 0.95

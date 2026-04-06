@@ -1,0 +1,33 @@
+failure_id: 6
+classification: "functional_bug"
+root_module: "aegis_aes"
+root_line_range: "280-310"
+root_cause: |
+  The AES-128 decrypt operation produces a single-bit error in the output,
+  specifically in DATA_OUT[2]. The encrypt-then-decrypt roundtrip test (Test 5,
+  lines 86-108) encrypts plaintext 0xfeedface_deadc0de_baadf00d_defec8ed and
+  gets correct ciphertext, but decrypting it back yields
+  0xfeedface_deadc0de_baad700d_defec8ed instead of the original plaintext.
+
+  The mismatch is in word 2: expected 0xbaadf00d, actual 0xbaad700d. The
+  difference is in bit 15: 0xf00d (1111_0000_0000_1101) vs 0x700d
+  (0111_0000_0000_1101). Bit 15 is flipped from 1 to 0.
+
+  This single-bit error in the decrypt path, combined with correct encrypt
+  operation (Tests 1-4 all pass), points to a bug in the inverse cipher
+  operations used during decryption. Specifically, the InvMixColumns
+  transformation has a single-bit error in one of its Galois field
+  multiplication constants or lookup table entries. The error only manifests
+  when specific data patterns exercise the faulty entry in the InvMixColumns
+  matrix multiplication.
+
+  Note that Tests 1-4 (encrypt only) all pass, confirming the forward cipher
+  path is correct. The bug is isolated to the decrypt datapath.
+suggested_fix: |
+  Audit the InvMixColumns implementation in the AES decrypt datapath. Compare
+  the Galois field multiplication lookup tables or combinational logic against
+  the FIPS-197 specification (Section 5.3.3). The single-bit error at bit 15
+  of a specific output column suggests one entry in the GF(2^8) multiply-by-
+  0x0e, 0x0b, 0x0d, or 0x09 table is incorrect. Verify the inverse
+  transformation matrices against known-good reference values.
+confidence: 0.85

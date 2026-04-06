@@ -1,0 +1,29 @@
+failure_id: 3
+classification: "testbench_bug"
+root_module: "bastion_gpio"
+root_line_range: "100-130"
+root_cause: |
+  The testbench expects 3 separate interrupt events from 3 rapid toggles of
+  gpio_i[0] (Phase 5, line 42-59), but the GPIO interrupt register
+  (INTR_STATE) is a sticky W1C (write-1-to-clear) register. The test toggles
+  gpio_i[0] three times at 2-cycle intervals without clearing INTR_STATE
+  between toggles. Since INTR_STATE[0] is set by the first rising edge and
+  remains set (sticky), subsequent edges do not generate additional interrupt
+  events -- the bit is already 1.
+
+  The scoreboard error at line 52-55 reads INTR_STATE=0x00000001 and expects
+  3 interrupts, but only 1 is recorded. This is correct DUT behavior: the
+  GPIO specification states that INTR_STATE bits are sticky and must be
+  cleared by software (W1C) before a new edge can set them again.
+
+  The testbench bug is that Phase 5 does not perform W1C clears of
+  INTR_STATE[0] between each toggle transition. Compare with Phase 1 (line
+  21) and Phase 4 (line 41) which correctly issue W1C clears after detecting
+  an interrupt.
+suggested_fix: |
+  Fix the testbench Phase 5 to insert W1C writes to INTR_STATE between each
+  toggle transition. After detecting each interrupt, write 0x00000001 to the
+  INTR_STATE register (addr=0x0C) to clear the pending bit before the next
+  toggle. Alternatively, change the expected interrupt count to 1 if the test
+  intent is to verify sticky behavior under rapid toggling.
+confidence: 0.95

@@ -1,0 +1,73 @@
+failure_id: 5
+manifestation_cycle: 397
+root_cause_cycle: 391
+root_cause_file: "rampart_i2c.sv"
+root_cause_line: 480
+signal_trace:
+  - cycle: 397
+    signal: "stop_det"
+    value: 1
+    note: "STOP condition detected on bus -- assertion fires: repeated START must not produce STOP"
+  - cycle: 397
+    signal: "sda_i"
+    value: "1 -> 0"
+    note: "SDA falls while SCL high: this is START, but the preceding SDA rise at cycle 396 was a STOP"
+  - cycle: 396
+    signal: "sda_oe_o"
+    value: "0 -> 1"
+    note: "Host drives SDA low (for START condition)"
+  - cycle: 396
+    signal: "sda_i"
+    value: "1 -> 0"
+    note: "SDA transitions low while SCL is high -- this is the intended START"
+  - cycle: 395
+    signal: "sda_i"
+    value: 1
+    note: "SDA is high, SCL is high -- both lines released"
+  - cycle: 393
+    signal: "scl_i"
+    value: 1
+    note: "SCL has risen to high (pull-up) -- setup time window begins"
+  - cycle: 391
+    signal: "scl_oe_o"
+    value: "1 -> 0"
+    note: "ROOT CAUSE: Host releases SCL (drives high) WHILE SDA IS STILL TRANSITIONING"
+  - cycle: 391
+    signal: "scl_o"
+    value: "0 -> 1"
+    note: "SCL released (output changes from drive-low to release)"
+  - cycle: 391
+    signal: "sda_i"
+    value: 1
+    note: "SDA is already high at this point"
+  - cycle: 391
+    signal: "sda_oe_o"
+    value: 0
+    note: "SDA output enable is off (released to pull-up)"
+  - cycle: 381
+    signal: "host_state"
+    value: "9 (HOST_RSTART_SETUP)"
+    note: "Host enters repeated START setup state"
+  - cycle: 375
+    signal: "sda_i"
+    value: 1
+    note: "SDA finally reaches high (pull-up settled) -- 5 cycles after release"
+  - cycle: 370
+    signal: "sda_oe_o"
+    value: 0
+    note: "SDA released (output enable cleared) while SCL still low -- correct sequence start"
+root_cause_description: |
+  During the repeated START sequence, the host FSM enters HOST_RSTART_SETUP
+  (state 9) at cycle 381. The FSM must: (1) hold SCL low, (2) release SDA
+  high, (3) wait for SDA to settle, (4) release SCL high, (5) wait for SCL
+  setup time, (6) pull SDA low (START condition). The bug is at step 4: at
+  cycle 391, the host releases SCL (scl_oe_o goes 0, scl rises) while SDA is
+  already high. SCL takes 2 cycles to actually rise (scl_i=1 at cycle 393).
+  At cycle 395, both SDA and SCL are high. At cycle 396, the host pulls SDA
+  low for the START condition. However, between cycles 391-393, as SCL rises
+  while SDA is already high, there is a window where SDA was previously
+  low (from the ACK phase) and rose while SCL was high -- creating a
+  false STOP condition. The timing_cnt in the RSTART state starts the SCL
+  release one cycle too early relative to the SDA setup, causing the
+  SDA-rising-while-SCL-high pattern that constitutes a STOP. The stop_det
+  signal confirms this at cycle 397.

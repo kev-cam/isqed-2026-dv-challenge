@@ -1,0 +1,35 @@
+failure_id: 4
+classification: "functional_bug"
+root_module: "warden_timer"
+root_line_range: "120-140"
+root_cause: |
+  Writing a 64-bit timer comparator register using two 32-bit writes causes a
+  spurious interrupt due to a TOCTOU (time-of-check-time-of-use) race. The
+  test writes mtimecmp0 to 0x0000000100000000 in two steps:
+
+  1. Write COMPARATOR_LO (addr=0x28) = 0x00000000 at 210ns (line 16-17)
+  2. Write COMPARATOR_HI (addr=0x2C) = 0x00000001 at 250-260ns (line 31-33)
+
+  After step 1, the comparator holds {old_high=0x00000000, new_low=0x00000000}
+  = 0x0000000000000000. The timer counter is already at 0x16 (line 24), so
+  mtime >= mtimecmp0 evaluates to true, triggering a spurious interrupt at
+  222-240ns (line 18-30). The interrupt fires at counter=0x16, far below the
+  intended threshold of 0x0000000100000000.
+
+  The workaround sequence demonstrated in the log (line 40-48) writes HIGH
+  first to 0xFFFFFFFF (preventing premature match), then LOW, then corrects
+  HIGH -- this avoids the race but is a software workaround, not a hardware
+  fix.
+
+  The hardware lacks atomic 64-bit write support or a shadow register
+  mechanism to prevent the comparator from being evaluated in an intermediate
+  state during a split write sequence.
+suggested_fix: |
+  Implement a shadow register for the 64-bit comparator. When the LOW half is
+  written, latch it into a shadow register without updating the active
+  comparator. When the HIGH half is written, atomically update both halves of
+  the active comparator from the shadow (LOW) and bus data (HIGH). This
+  prevents the comparator from being in an intermediate state. Alternatively,
+  add a REGWEN (register write enable) that gates comparator updates until
+  software explicitly commits the new value.
+confidence: 0.95

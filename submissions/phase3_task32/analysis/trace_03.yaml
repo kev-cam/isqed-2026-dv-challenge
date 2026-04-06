@@ -1,0 +1,58 @@
+failure_id: 3
+manifestation_cycle: 300
+root_cause_cycle: 295
+root_cause_file: "citadel_spi.sv"
+root_cause_line: 200
+signal_trace:
+  - cycle: 300
+    signal: "timing_done"
+    value: 1
+    note: "Assertion fires: timing_done asserts at timing_cnt=3, but csn_trail=4 requires 4 SCLK periods of hold"
+  - cycle: 300
+    signal: "timing_cnt"
+    value: 3
+    note: "Counter has only counted 0,1,2,3 = 4 values but comparison triggers at 3 (one short)"
+  - cycle: 301
+    signal: "fsm_state"
+    value: "4 (CS_IDLE)"
+    note: "FSM transitions to CS_IDLE, csn_o deasserts (goes high)"
+  - cycle: 301
+    signal: "csn_o_0"
+    value: 1
+    note: "CS released one SCLK period too early"
+  - cycle: 295
+    signal: "timing_cnt"
+    value: 1
+    note: "ROOT CAUSE: First timing_cnt increment in CS_HOLD. Counter goes 0->1 at first clk_div_tick"
+  - cycle: 295
+    signal: "clk_div_tick"
+    value: 1
+    note: "Clock divider tick -- timing counter increments"
+  - cycle: 291
+    signal: "fsm_state"
+    value: "3 (CS_HOLD)"
+    note: "FSM enters CS_HOLD state after last data bit"
+  - cycle: 291
+    signal: "timing_cnt"
+    value: 0
+    note: "Timing counter starts at 0 in CS_HOLD"
+  - cycle: 290
+    signal: "segment_done"
+    value: 1
+    note: "Last bit clocked, segment complete, FSM transitions from DATA_XFER to CS_HOLD"
+  - cycle: 290
+    signal: "bit_cnt"
+    value: 0
+    note: "Final bit (bit 0) clocked out on this SCLK edge"
+root_cause_description: |
+  The CS hold time counter in the CS_HOLD FSM state uses a comparison of
+  timing_cnt >= reg_csn_trail that triggers one SCLK period too early. The
+  counter starts at 0 when entering CS_HOLD (cycle 291) and increments on
+  each clk_div_tick. With csn_trail=4, the counter sequence is: 0 (cycle
+  291), 1 (cycle 295), 2 (cycle 297), 3 (cycle 299). At cycle 300,
+  timing_cnt=3 and timing_done asserts because the comparison uses >= with a
+  threshold that effectively counts timing_cnt values 0..csn_trail-1 instead
+  of 0..csn_trail. The fix is to use timing_cnt >= reg_csn_trail (which would
+  require counting to 4) or to change the comparison to timing_cnt >
+  reg_csn_trail, or to compare against csn_trail-1 after one additional tick.
+  The net effect is CS is held for 3 SCLK periods instead of the configured 4.

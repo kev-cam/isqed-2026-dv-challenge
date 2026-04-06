@@ -1,0 +1,76 @@
+validations:
+  - patch_id: "patch_01"
+    fixes_bucket: 3
+    introduces_regression: false
+    regression_details: null
+    assessment: |
+      Patch 01 fixes the UART RX oversampling divisor calculation by adding
+      rounding (using bit [3] of the baud divisor as a round-up bit) and
+      adding a minimum divisor guard of 1 to prevent zero-period oversampling.
+      This correctly addresses the truncation-induced drift that caused byte
+      corruption in bucket 3. All 7 UART RX failures should be resolved.
+      The rounding change is backward-compatible: baud divisors that are
+      multiples of 16 produce the same result as before, so previously passing
+      tests are unaffected. No regressions expected.
+
+  - patch_id: "patch_02"
+    fixes_bucket: 1
+    introduces_regression: false
+    regression_details: null
+    assessment: |
+      Patch 02 changes the watchdog bark and bite comparisons from >= to >.
+      This directly fixes the off-by-one error in bucket 1, making the bark
+      fire at count > threshold (i.e., after the full threshold count has
+      elapsed). All 8 timer bark failures should be resolved. The change is
+      clean: the zero-threshold guard (thresh != 0) is preserved, and the
+      bite comparison is also fixed consistently. No regressions expected.
+
+  - patch_id: "patch_03"
+    fixes_bucket: 2
+    introduces_regression: false
+    regression_details: null
+    assessment: |
+      Patch 03 fixes the SPI CPHA mux by swapping the sample and output edge
+      assignments in the CPHA=1 branch. Previously both CPHA=0 and CPHA=1 used
+      sample_edge=leading_edge, output_edge=trailing_edge. Now CPHA=1 correctly
+      uses sample_edge=trailing_edge, output_edge=leading_edge. All 6 SPI
+      CPHA failures should be resolved. CPHA=0 behavior is unchanged, so no
+      regressions expected for mode 0 or mode 2 tests.
+
+  - patch_id: "patch_04"
+    fixes_bucket: 4
+    introduces_regression: true
+    regression_details: |
+      Patch 04 adds a tl_a_mask_i byte-enable check to the GPIO masked write
+      logic. While this addresses the masked write functionality, the additional
+      tl_a_mask_i condition using ((i+16)/8) indexing may introduce a regression
+      for transactions where the TL-UL agent does not set all byte-enable bits.
+      Standard 32-bit TL-UL writes typically set tl_a_mask_i = 4'b1111, but
+      sub-word writes or certain agent configurations may use partial masks.
+      If the test environment issues writes with tl_a_mask_i != 4'b1111 for
+      the upper half-word (bytes 2-3), the ((i+16)/8) calculation maps mask
+      bits [i+16] to tl_a_mask_i byte lanes 2 and 3, which could gate
+      legitimate writes. Tests using direct register writes or specific byte
+      enables may see regressions.
+    assessment: |
+      Patch 04 likely fixes the primary masked write bug (bucket 4) but the
+      added tl_a_mask_i check may be overly restrictive. The original bug was
+      that masked writes had no effect; the fix adds a byte-enable gate that
+      may reject valid writes when tl_a_mask_i byte enables are not fully set.
+      Recommend verifying with the full regression suite. The fix approach is
+      correct in principle but the implementation may need refinement to avoid
+      gating on byte enables that are always asserted for 32-bit writes.
+
+  - patch_id: "patch_05"
+    fixes_bucket: 5
+    introduces_regression: false
+    regression_details: null
+    assessment: |
+      Patch 05 fixes the HMAC SHA-256 padding length field byte order. The
+      previous code swapped the upper and lower 32-bit halves and applied
+      incorrect byte-reversal within each half. The fix correctly orders the
+      bytes in big-endian format as required by FIPS 180-4 Section 5.1.1.
+      All 6 HMAC multi-block failures should be resolved. Single-block and
+      two-block messages (which previously passed) will continue to produce
+      correct results since the fix only changes the byte ordering logic,
+      not the overall padding structure. No regressions expected.

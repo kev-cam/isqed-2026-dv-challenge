@@ -1,0 +1,55 @@
+buckets:
+  - bucket_id: 1
+    description: "Watchdog bark interrupt off-by-one: fires at count == threshold instead of count > threshold"
+    failure_ids:
+      - test_007
+      - test_023
+      - test_056
+      - test_078
+      - test_099
+      - test_134
+      - test_167
+      - test_188
+
+  - bucket_id: 2
+    description: "SPI CPHA=1 sample/output edge not swapped: data sampled on wrong clock edge after CONFIGOPTS write"
+    failure_ids:
+      - test_011
+      - test_034
+      - test_067
+      - test_101
+      - test_145
+      - test_178
+
+  - bucket_id: 3
+    description: "UART RX oversampling divisor truncation: baud clock drift causes bit sampling errors"
+    failure_ids:
+      - test_003
+      - test_017
+      - test_025
+      - test_041
+      - test_058
+      - test_089
+      - test_112
+
+  - bucket_id: 4
+    description: "GPIO masked output writes ignored: writes to MASKED_OUT_LOWER/UPPER registers have no effect on DATA_OUT"
+    failure_ids:
+      - test_009
+      - test_028
+      - test_055
+      - test_082
+      - test_108
+      - test_143
+      - test_171
+      - test_195
+
+  - bucket_id: 5
+    description: "HMAC SHA-256 padding length field byte-order error: wrong digest for multi-block (3+) messages"
+    failure_ids:
+      - test_015
+      - test_044
+      - test_073
+      - test_098
+      - test_126
+      - test_159

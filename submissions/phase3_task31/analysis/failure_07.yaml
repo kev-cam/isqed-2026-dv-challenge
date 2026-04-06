@@ -1,0 +1,39 @@
+failure_id: 7
+classification: "functional_bug"
+root_module: "sentinel_hmac"
+root_line_range: "305-330"
+root_cause: |
+  The SHA-256 hash engine produces incorrect digests for multi-block messages
+  (3+ blocks). Tests 1-6 pass (single-byte, empty, 55-byte single-block,
+  56-byte two-block, HMAC, and 64-byte two-block messages), but Test 7
+  (128-byte / 3-block message) fails at line 129-132.
+
+  The digest mismatch starts at DIGEST[4]:
+    Expected: 9b1a7cb6 26c4b7c8 d3e89392 78e11a38
+    Actual:   9b197cb6 c64b7c8d 3e893922 78e11a38
+
+  The first 4 words (DIGEST[0-3]) match, and the last word (DIGEST[7])
+  matches. Words 4-6 are corrupted. The corruption pattern shows that the
+  actual values appear byte-swapped or shifted relative to expected values.
+  For example, expected DIGEST[5]=26c4b7c8 vs actual=c64b7c8d -- the bytes
+  appear rotated.
+
+  This is consistent with a byte-order error in the SHA-256 padding block
+  construction for the message length field. SHA-256 requires the 64-bit
+  message length to be appended in big-endian format at the end of the final
+  padding block. If the upper and lower 32-bit words of the length are
+  byte-swapped, it would produce incorrect padding for messages that require
+  3+ blocks (where the length field value is large enough for the swap to
+  matter). Messages up to 2 blocks have small lengths where partial byte
+  swaps may not affect the result.
+suggested_fix: |
+  Fix the 64-bit message length field byte ordering in the padding block
+  construction. Ensure the length is stored in big-endian format as specified
+  by FIPS 180-4 Section 5.1.1:
+    pad_block[63:32] = msg_length[63:56], msg_length[55:48],
+                       msg_length[47:40], msg_length[39:32]
+    pad_block[31:0]  = msg_length[31:24], msg_length[23:16],
+                       msg_length[15:8], msg_length[7:0]
+  The current code likely has the upper and lower 32-bit halves swapped or
+  individual bytes within each half in wrong order.
+confidence: 0.85

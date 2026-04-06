@@ -1,0 +1,32 @@
+failure_id: 9
+classification: "functional_bug"
+root_module: "warden_timer"
+root_line_range: "124-130"
+root_cause: |
+  The watchdog bark interrupt fires when WATCHDOG_COUNT equals the
+  WATCHDOG_BARK_THRESH value, but the expected behavior is for it to fire
+  when the count exceeds the threshold (i.e., after the threshold number of
+  full count intervals).
+
+  The test configures WATCHDOG_BARK_THRESH=0x64 (100 decimal) at line 8 and
+  enables the watchdog at line 11. The monitor logs show the count reaching
+  0x64 at line 26-27 (1160ns), at which point the bark interrupt fires
+  immediately (line 27-28). The scoreboard error at line 30-34 states:
+  "Bark interrupt asserted at WATCHDOG_COUNT = 0x00000064 (100)" but
+  "Expected bark at WATCHDOG_COUNT = 0x00000065 (101)."
+
+  The RTL uses >= comparison: wd_bark = wd_enable & (wd_count >= wd_bark_thresh).
+  This fires at count=threshold, which means only threshold-1 full intervals
+  have elapsed. The correct comparison should be strictly greater-than (>),
+  so the bark fires at count=threshold+1 after exactly threshold full
+  intervals.
+
+  This is an off-by-one error in the watchdog bark comparison logic.
+suggested_fix: |
+  Change the watchdog bark and bite comparisons from >= to >:
+    assign wd_bark = wd_enable_q & (wd_count_q > wd_bark_thresh_q) &
+                     (wd_bark_thresh_q != 32'd0);
+    assign wd_bite = wd_enable_q & (wd_count_q > wd_bite_thresh_q) &
+                     (wd_bite_thresh_q != 32'd0);
+  This ensures the interrupt fires after the full threshold count has elapsed.
+confidence: 0.95

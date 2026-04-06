@@ -1,0 +1,39 @@
+failure_id: 10
+classification: "functional_bug"
+root_module: "rampart_i2c"
+root_line_range: "400-430"
+root_cause: |
+  The I2C host timeout interrupt (INTR_STATE[8]) fails to assert when a
+  target device stretches the clock beyond the configured timeout period.
+  Test 1 (line 17-54) shows clock stretching within the timeout (80 cycles
+  vs 100-cycle limit) works correctly. Test 2 (line 55-94) configures a
+  slave to stretch for 150 cycles, exceeding the 100-cycle timeout.
+
+  The monitor logs show the timeout counter reaching 100/100 at line 74 and
+  the threshold being reached at line 75. However, INTR_STATE[8] is NOT set
+  (line 77-78). The transaction continues normally after the stretch ends at
+  cycle 150, with no timeout interrupt ever firing (line 85-90).
+
+  The root cause is that the host timeout interrupt is gated by an internal
+  signal (likely tgt_stretch_needed or a similar stretch-detection flag)
+  that is only asserted when the host is in target mode or when specific
+  stretch conditions are met. The timeout counter increments correctly, but
+  the interrupt generation logic requires an additional condition beyond just
+  the counter reaching the threshold. When the host is simply waiting for
+  SCL to be released by a target device, this gating condition is not met,
+  preventing the timeout interrupt from firing.
+
+  HOST_TIMEOUT_CTRL is correctly set to 100 (line 14, 86), and the stretch
+  duration of 150 cycles clearly exceeds it, but the interrupt logic fails
+  to trigger because the stretch detection is incorrectly gated.
+suggested_fix: |
+  Remove or fix the gating condition on the host timeout interrupt. The
+  timeout interrupt should fire whenever the SCL stretch counter exceeds
+  HOST_TIMEOUT_CTRL, regardless of the stretch source or mode. Change the
+  interrupt condition from:
+    host_timeout_intr = (stretch_cnt >= timeout_ctrl) & tgt_stretch_needed;
+  to:
+    host_timeout_intr = (stretch_cnt >= timeout_ctrl) & scl_stretched;
+  where scl_stretched is true whenever the host has released SCL but scl_i
+  remains low.
+confidence: 0.85

@@ -1,0 +1,65 @@
+failure_id: 4
+manifestation_cycle: 200
+root_cause_cycle: 164
+root_cause_file: "aegis_aes.sv"
+root_cause_line: 250
+signal_trace:
+  - cycle: 200
+    signal: "data_out"
+    value: "0xF3A81C4A_920BC14E_7D5E205C_1B90F321"
+    note: "Block 1 ciphertext is WRONG -- does not match expected NIST CBC vector 0x5086CB9B..."
+  - cycle: 184
+    signal: "output_valid"
+    value: 1
+    note: "Block 1 encryption complete, wrong ciphertext produced"
+  - cycle: 184
+    signal: "data_out"
+    value: "0xF3A81C4A_920BC14E_7D5E205C_1B90F321"
+    note: "Incorrect C[1] output"
+  - cycle: 173
+    signal: "state_xor_w0"
+    value: "0xAE2C8854"
+    note: "XOR result for block 1: plaintext XOR'd with WRONG IV"
+  - cycle: 173
+    signal: "iv_reg_w0"
+    value: "0x00010203"
+    note: "BUG: IV still holds original value, not C[0]"
+  - cycle: 172
+    signal: "trigger"
+    value: 1
+    note: "Block 1 encryption triggered with stale IV"
+  - cycle: 170
+    signal: "data_in_w0"
+    value: "0xAE2D8A57"
+    note: "Block 1 plaintext loaded"
+  - cycle: 167
+    signal: "iv_reg_w0"
+    value: "0x00010203"
+    note: "After block 0 completes, IV register NOT updated with C[0]"
+  - cycle: 164
+    signal: "output_valid"
+    value: 1
+    note: "ROOT CAUSE: Block 0 output valid, C[0]=0x7649ABAC_8119B246_CEE98E9B_12E9197D, but IV not auto-updated"
+  - cycle: 164
+    signal: "iv_reg_w0"
+    value: "0x00010203"
+    note: "IV register unchanged -- hardware does not copy C[0] to IV after block 0 completes"
+  - cycle: 164
+    signal: "data_out_w0"
+    value: "0x7649ABAC"
+    note: "C[0] is correct, matching NIST test vector"
+  - cycle: 153
+    signal: "state_xor_w0"
+    value: "0x6BC0BCE1"
+    note: "Block 0 XOR: plaintext[0] XOR IV[0] = 0x6BC1BEE2 XOR 0x00010203 = 0x6BC0BCE1 (correct)"
+root_cause_description: |
+  At cycle 164, block 0 encryption completes (output_valid=1) with the correct
+  ciphertext C[0]. In CBC mode, the hardware must auto-update the IV register
+  with C[0] so that block 1 uses C[0] as the IV for the XOR step. However, the
+  IV register remains at the original value (0x00010203_04050607_08090A0B_
+  0C0D0E0F) through cycles 164-172, proving the hardware never updates it. When
+  block 1 is triggered at cycle 172, the XOR uses the stale original IV instead
+  of C[0], producing state_xor = plaintext XOR original_IV = 0xAE2C8854... instead
+  of the correct plaintext XOR C[0]. This propagates through all 10 AES rounds,
+  producing completely wrong ciphertext for block 1 and all subsequent blocks.
+  The missing logic is: on output_valid assertion in CBC mode, iv_reg <= data_out.

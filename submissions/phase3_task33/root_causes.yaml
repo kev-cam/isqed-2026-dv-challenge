@@ -1,0 +1,99 @@
+bugs:
+  - bucket_id: 1
+    root_cause: |
+      The watchdog bark and bite comparison logic uses >= (greater-than-or-equal)
+      instead of > (strictly-greater-than). This means the bark interrupt fires
+      when WATCHDOG_COUNT equals WATCHDOG_BARK_THRESH, rather than when it exceeds
+      the threshold. The result is the interrupt fires one count cycle too early.
+
+      The RTL has:
+        assign wd_bark = wd_enable_q & (wd_count_q >= wd_bark_thresh_q) & ...
+      It should be:
+        assign wd_bark = wd_enable_q & (wd_count_q > wd_bark_thresh_q) & ...
+
+      All 8 failing tests set a bark threshold and observe the interrupt firing
+      at count=threshold instead of count=threshold+1. Different tests use
+      different threshold values (1, 50, 100, 200, 256, 500, 1000, 0xFFFFFFFF)
+      but all exhibit the same off-by-one behavior.
+    affected_module: "warden_timer"
+    affected_lines: "124-130"
+
+  - bucket_id: 2
+    root_cause: |
+      The SPI controller's CPHA mode multiplexer for sample and output clock
+      edges is broken. When CPHA=1, data should be sampled on the trailing edge
+      and output on the leading edge. However, the CPHA=1 branch assigns
+      sample_edge = leading_edge and output_edge = trailing_edge, which is
+      identical to CPHA=0 behavior. This means CPHA=1 mode is functionally
+      identical to CPHA=0, causing data to be sampled half a SCLK period off.
+
+      The RTL has (in the CPHA=1 branch):
+        sample_edge = leading_edge;   // BUG: should be trailing_edge
+        output_edge = trailing_edge;  // BUG: should be leading_edge
+
+      All 6 failing tests use CONFIGOPTS with CPHA=1 (bit 2 set in 0x20222004).
+      The received data is consistently shifted/rotated by 1 bit position relative
+      to expected, consistent with sampling on the wrong clock edge.
+    affected_module: "citadel_spi"
+    affected_lines: "162-178"
+
+  - bucket_id: 3
+    root_cause: |
+      The UART RX oversampling clock divisor is calculated using a simple
+      right-shift by 4 (division by 16) of the baud divisor, which truncates
+      rather than rounding. For baud divisor values where the lower 4 bits are
+      significant, this truncation causes cumulative drift in the oversampling
+      clock, shifting the RX sample point away from the center of each bit
+      period. Over an 8-bit frame, the drift can cause the sampler to read from
+      the wrong bit, the wrong parity, or miss the stop bit entirely.
+
+      The RTL has:
+        rx_os_divisor = {4'b0, ctrl_baud_divisor[15:4]};
+      It should round:
+        rx_os_divisor = {4'b0, ctrl_baud_divisor[15:4]} + {15'b0, ctrl_baud_divisor[3]};
+
+      The 7 failing tests use various baud divisors where the truncation error
+      accumulates enough to cause byte corruption, frame errors, or start-bit
+      detection timeouts. Tests with baud divisors that are exact multiples of 16
+      (where truncation = rounding) pass.
+    affected_module: "nexus_uart"
+    affected_lines: "456-470"
+
+  - bucket_id: 4
+    root_cause: |
+      The GPIO masked output write registers (MASKED_OUT_LOWER at addr 0x28 and
+      MASKED_OUT_UPPER at addr 0x2C) fail to update the DATA_OUT register. In
+      the masked write logic, the TL-UL byte-enable mask (tl_a_mask_i) is not
+      properly checked alongside the per-bit mask in the upper half-word. The
+      condition for updating each bit of reg_data_out requires both the per-bit
+      mask (tl_wdata[i+16]) AND the TL-UL byte enable for that byte lane.
+      However, the current implementation may have a bug in how tl_a_mask_i is
+      applied, causing all masked writes to be rejected.
+
+      All 8 failing tests write to addr 0x28 or 0x2C and observe DATA_OUT
+      remaining at 0x00000000. The writes are simply having no effect. Direct
+      writes to DATA_OUT (addr 0x04) may still work, but the masked write path
+      is completely non-functional.
+    affected_module: "bastion_gpio"
+    affected_lines: "215-235"
+
+  - bucket_id: 5
+    root_cause: |
+      The HMAC SHA-256 padding block construction has a byte-order error in the
+      64-bit message length field. SHA-256 (FIPS 180-4 Section 5.1.1) requires
+      the message length to be appended as a big-endian 64-bit integer at the
+      end of the final padding block. The RTL swaps the upper and lower 32-bit
+      words of the length field, and also byte-swaps within each 32-bit word.
+
+      The RTL has:
+        pad_block[63:32] = {msg_length[7:0], msg_length[15:8], ...};
+        pad_block[31:0]  = {msg_length[39:32], msg_length[47:40], ...};
+      Which swaps the high/low halves and byte-reverses them.
+
+      For single-block and two-block messages, the length values are small
+      enough that the byte swap happens to produce the same result (most bytes
+      are zero). For 3+ block messages (128+ bytes), the length is large enough
+      that the swap produces a different value, corrupting the padding block and
+      yielding wrong hash output. All 6 failing tests use messages >= 128 bytes.
+    affected_module: "sentinel_hmac"
+    affected_lines: "310-330"

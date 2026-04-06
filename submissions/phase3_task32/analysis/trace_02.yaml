@@ -1,0 +1,61 @@
+failure_id: 2
+manifestation_cycle: 500
+root_cause_cycle: 490
+root_cause_file: "nexus_uart.sv"
+root_cause_line: 305
+signal_trace:
+  - cycle: 500
+    signal: "tx_fifo_rdata"
+    value: "0x80"
+    note: "Assertion fires: FIFO read data is 0x80, expected 0x00 (original entry at index 0)"
+  - cycle: 495
+    signal: "tx_fifo_pop"
+    value: 1
+    note: "FIFO pop begins -- TX engine starts transmitting first entry"
+  - cycle: 495
+    signal: "tx_fifo_rdata"
+    value: "0x80"
+    note: "Read data already corrupted at this point -- memory[0] contains 0x80 not 0x00"
+  - cycle: 493
+    signal: "tx_fifo_rdata"
+    value: "0x80"
+    note: "Corruption visible in read data"
+  - cycle: 491
+    signal: "tx_fifo_push"
+    value: 1
+    note: "Second overflow write: wdata=0x81, FIFO full, wptr=0x20 (index 0). Memory[0] overwritten again"
+  - cycle: 490
+    signal: "tx_fifo_push"
+    value: 1
+    note: "ROOT CAUSE: overflow write wdata=0x80 while FIFO full. wptr=0x20, wptr[4:0]=0x00. Memory write executes at index 0 despite full"
+  - cycle: 490
+    signal: "tx_fifo_full"
+    value: 1
+    note: "FIFO is full (32/32 entries)"
+  - cycle: 490
+    signal: "tx_wptr"
+    value: "0x20"
+    note: "Write pointer at 0x20 (bit 5 set = wrapped). wptr[4:0]=0 points to index 0"
+  - cycle: 490
+    signal: "tx_fifo_wdata"
+    value: "0x80"
+    note: "Overflow byte 0x80 is written to memory despite FIFO being full"
+  - cycle: 464
+    signal: "tx_fifo_full"
+    value: 1
+    note: "FIFO became full at this cycle (32 entries loaded, wptr=0x20)"
+  - cycle: 463
+    signal: "tx_wptr"
+    value: "0x1F"
+    note: "Last valid write: wptr=0x1F (index 31), data=0x1F"
+root_cause_description: |
+  At cycle 490, the test writes byte 0x80 to the TX FIFO while it is full
+  (tx_fifo_full=1, level=32). The write pointer is at 0x20 (6-bit with wrap
+  bit), so wptr[4:0]=0 points to memory index 0. The FIFO correctly does not
+  advance the write pointer (it stays at 0x20), but the memory write
+  (tx_fifo_mem[tx_wptr[4:0]] <= tx_fifo_wdata) still executes because the
+  memory write enable is driven by tx_fifo_push, not by (tx_fifo_push &&
+  !tx_fifo_full). This overwrites memory[0] with 0x80, corrupting the first
+  entry that was originally 0x00. When the TX engine later pops from the FIFO
+  starting at cycle 495, it reads 0x80 instead of 0x00, causing the assertion
+  failure at cycle 500.
