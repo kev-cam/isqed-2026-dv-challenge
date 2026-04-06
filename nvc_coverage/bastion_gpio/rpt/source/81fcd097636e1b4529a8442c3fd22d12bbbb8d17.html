@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NVC code coverage report
+</title>
+  <style>
+   header {
+      padding: 30px;
+      text-align: center;
+      font-size: 35px;
+   }
+   h2 {
+      word-wrap: break-word;
+      width:75%
+   }
+   h3 {
+      word-wrap: break-word;
+      margin-bottom: 0px;
+   }
+   hr {
+      border:none;
+      height: 2px;
+      background: black;
+   }
+   footer{
+      display: table;
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+   }
+   nav {
+      float: left;
+      background-color: #ccc;
+      width: 15%;
+      overflow: auto; 
+      padding: 10px;
+      margin-top: 100px;
+   }
+   table {
+     table-layout: fixed;   }
+   table, th, td {
+     border: 2px solid black;
+     border-collapse: collapse;
+     word-wrap: break-word;
+   }
+   nav details details {
+     margin-left: 1rem;
+   }
+   nav details > a {
+     padding-left: 1.9rem;
+     display: block;
+   }
+   nav summary {
+     display: inline-flex;
+     cursor: pointer;
+     align-items: center;
+   }
+   nav summary::before {
+     content: '▶';
+     font-size: 0.7em;
+     margin-right: 0.4em;
+   }
+   nav details[open] > summary::before {
+     transform: rotate(90deg);
+   }
+   .tabcontent {
+     display: none;
+     padding: 0px 0px;
+     border: 2px solid #ccc;
+     border-top: none;
+     word-wrap: break-word;
+   }
+   .tab {
+     overflow: hidden;
+     border: none;
+     margin-left: 20%;
+     margin-top: 10px;
+   }
+   .tab button.active {
+     background-color: #ccc;
+   }
+   .tab button:hover {
+     background-color: #ddd;
+   }
+   .tab button {
+     background-color: inherit;
+     float: left;
+     margin-left: 20px;
+     border: 2px solid black;
+     cursor: pointer;
+     padding: 14px 16px;
+     font-size: 17px;
+   }
+   .cbg:hover {
+     background-color: #dddddd;
+   }
+   .cbg {
+     background-color: #bbbbbb;
+   }
+   .cbt {
+     margin-top: 8px;
+   }
+   .cbt th {
+     background-color: #bbbbbb;
+     text-align: center;
+    }
+   .cbt td, .cbt th {
+     width:50px;
+     text-align: center;
+    }
+   .cbt td + td, .cbt th + th { width:150px; }
+   .cbt td + td + td, .cbt th + th + th { width:150px; }
+   .cbt td + td + td + td, .cbt th + th + th + th { width:150px; }
+   .percent100 { background-color: #00cc00; }
+   .percent90 { background-color: #e6e600; }
+   .percent80 { background-color: #ff9900; }
+   .percent0 { background-color: #ff0000; }
+   .percentna { background-color: #aaaaaa; }
+   .nav-sel { font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<header>NVC code coverage report
+</header>
+
+<h2 style="text-align: left;">
+   File:&nbsp; bastion_gpio.vhd
+</h2><pre><code>     0: &nbsp; --&nbsp;This&nbsp;VHDL&nbsp;was&nbsp;converted&nbsp;from&nbsp;Verilog&nbsp;using&nbsp;the&nbsp;
+     1: &nbsp; --&nbsp;Icarus&nbsp;Verilog&nbsp;VHDL&nbsp;Code&nbsp;Generator&nbsp;13.0&nbsp;(devel)&nbsp;(f647ae2cb)&nbsp;
+     2: &nbsp; &nbsp;
+     3: &nbsp; library&nbsp;ieee;&nbsp;
+     4: &nbsp; use&nbsp;ieee.std_logic_1164.all;&nbsp;
+     5: &nbsp; use&nbsp;ieee.numeric_std.all;&nbsp;
+     6: &nbsp; library&nbsp;sv2vhdl;&nbsp;
+     7: &nbsp; use&nbsp;sv2vhdl.sv_display_pkg.all;&nbsp;
+     8: &nbsp; use&nbsp;sv2vhdl.sv_analog_pkg.all;&nbsp;
+     9: &nbsp; &nbsp;
+    10: &nbsp; --&nbsp;Generated&nbsp;from&nbsp;Verilog&nbsp;module&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:1)&nbsp;
+    11: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_DATA_IN&nbsp;=&nbsp;0&nbsp;
+    12: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_DATA_OUT&nbsp;=&nbsp;4&nbsp;
+    13: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_DIR&nbsp;=&nbsp;8&nbsp;
+    14: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_INTR_CTRL_EN_FALLING&nbsp;=&nbsp;28&nbsp;
+    15: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_INTR_CTRL_EN_LVLHIGH&nbsp;=&nbsp;32&nbsp;
+    16: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_INTR_CTRL_EN_LVLLOW&nbsp;=&nbsp;36&nbsp;
+    17: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_INTR_CTRL_EN_RISING&nbsp;=&nbsp;24&nbsp;
+    18: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_INTR_ENABLE&nbsp;=&nbsp;16&nbsp;
+    19: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_INTR_STATE&nbsp;=&nbsp;12&nbsp;
+    20: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_INTR_TEST&nbsp;=&nbsp;20&nbsp;
+    21: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_MASKED_OUT_LOWER&nbsp;=&nbsp;40&nbsp;
+    22: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_MASKED_OUT_UPPER&nbsp;=&nbsp;44&nbsp;
+    23: &nbsp; entity&nbsp;bastion_gpio&nbsp;is&nbsp;
+    24: &nbsp; &nbsp;&nbsp;port&nbsp;(&nbsp;
+    25: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;alert_o&nbsp;:&nbsp;out&nbsp;std_logic;&nbsp;
+    26: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;clk_i&nbsp;:&nbsp;in&nbsp;std_logic;&nbsp;
+    27: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;gpio_i&nbsp;:&nbsp;in&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;
+    28: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;gpio_o&nbsp;:&nbsp;out&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;
+    29: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;gpio_oe_o&nbsp;:&nbsp;out&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;
+    30: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;intr_o&nbsp;:&nbsp;out&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;
+    31: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rst_ni&nbsp;:&nbsp;in&nbsp;std_logic;&nbsp;
+    32: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_address_i&nbsp;:&nbsp;in&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;
+    33: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_data_i&nbsp;:&nbsp;in&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;
+    34: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_mask_i&nbsp;:&nbsp;in&nbsp;unsigned(3&nbsp;downto&nbsp;0);&nbsp;
+    35: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_opcode_i&nbsp;:&nbsp;in&nbsp;unsigned(2&nbsp;downto&nbsp;0);&nbsp;
+    36: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_ready_o&nbsp;:&nbsp;out&nbsp;std_logic;&nbsp;
+    37: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_size_i&nbsp;:&nbsp;in&nbsp;unsigned(1&nbsp;downto&nbsp;0);&nbsp;
+    38: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source_i&nbsp;:&nbsp;in&nbsp;unsigned(7&nbsp;downto&nbsp;0);&nbsp;
+    39: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_valid_i&nbsp;:&nbsp;in&nbsp;std_logic;&nbsp;
+    40: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_data_o&nbsp;:&nbsp;out&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;
+    41: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_error_o&nbsp;:&nbsp;out&nbsp;std_logic;&nbsp;
+    42: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_opcode_o&nbsp;:&nbsp;out&nbsp;unsigned(2&nbsp;downto&nbsp;0);&nbsp;
+    43: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_ready_i&nbsp;:&nbsp;in&nbsp;std_logic;&nbsp;
+    44: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_source_o&nbsp;:&nbsp;out&nbsp;unsigned(7&nbsp;downto&nbsp;0);&nbsp;
+    45: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_valid_o&nbsp;:&nbsp;out&nbsp;std_logic&nbsp;
+    46: &nbsp; &nbsp;&nbsp;);&nbsp;
+    47: &nbsp; end&nbsp;entity;&nbsp;&nbsp;
+    48: &nbsp; &nbsp;
+    49: &nbsp; --&nbsp;Generated&nbsp;from&nbsp;Verilog&nbsp;module&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:1)&nbsp;
+    50: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_DATA_IN&nbsp;=&nbsp;0&nbsp;
+    51: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_DATA_OUT&nbsp;=&nbsp;4&nbsp;
+    52: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_DIR&nbsp;=&nbsp;8&nbsp;
+    53: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_INTR_CTRL_EN_FALLING&nbsp;=&nbsp;28&nbsp;
+    54: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_INTR_CTRL_EN_LVLHIGH&nbsp;=&nbsp;32&nbsp;
+    55: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_INTR_CTRL_EN_LVLLOW&nbsp;=&nbsp;36&nbsp;
+    56: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_INTR_CTRL_EN_RISING&nbsp;=&nbsp;24&nbsp;
+    57: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_INTR_ENABLE&nbsp;=&nbsp;16&nbsp;
+    58: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_INTR_STATE&nbsp;=&nbsp;12&nbsp;
+    59: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_INTR_TEST&nbsp;=&nbsp;20&nbsp;
+    60: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_MASKED_OUT_LOWER&nbsp;=&nbsp;40&nbsp;
+    61: &nbsp; --&nbsp;&nbsp;&nbsp;ADDR_MASKED_OUT_UPPER&nbsp;=&nbsp;44&nbsp;
+    62: &nbsp; architecture&nbsp;from_verilog&nbsp;of&nbsp;bastion_gpio&nbsp;is&nbsp;
+    63: &nbsp; &nbsp;&nbsp;signal&nbsp;gpio_o_Reg&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;
+    64: &nbsp; &nbsp;&nbsp;signal&nbsp;gpio_oe_o_Reg&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;
+    65: &nbsp; &nbsp;&nbsp;signal&nbsp;intr_o_Reg&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;
+    66: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_ready_o_Reg&nbsp;:&nbsp;std_logic;&nbsp;
+    67: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_d_data_o_Reg&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;
+    68: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_d_error_o_Reg&nbsp;:&nbsp;std_logic;&nbsp;
+    69: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_d_opcode_o_Reg&nbsp;:&nbsp;unsigned(2&nbsp;downto&nbsp;0);&nbsp;
+    70: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_d_source_o_Reg&nbsp;:&nbsp;unsigned(7&nbsp;downto&nbsp;0);&nbsp;
+    71: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_d_valid_o_Reg&nbsp;:&nbsp;std_logic;&nbsp;
+    72: &nbsp; &nbsp;&nbsp;signal&nbsp;falling_edge_det&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:55&nbsp;
+    73: &nbsp; &nbsp;&nbsp;signal&nbsp;gpio_sync_prev&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:52&nbsp;
+    74: &nbsp; &nbsp;&nbsp;signal&nbsp;gpio_sync_q1&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:50&nbsp;
+    75: &nbsp; &nbsp;&nbsp;signal&nbsp;gpio_sync_q2&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:51&nbsp;
+    76: &nbsp; &nbsp;&nbsp;signal&nbsp;intr_combined&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:61&nbsp;
+    77: &nbsp; &nbsp;&nbsp;signal&nbsp;intr_falling&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:58&nbsp;
+    78: &nbsp; &nbsp;&nbsp;signal&nbsp;intr_lvlhigh&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:59&nbsp;
+    79: &nbsp; &nbsp;&nbsp;signal&nbsp;intr_lvllow&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:60&nbsp;
+    80: &nbsp; &nbsp;&nbsp;signal&nbsp;intr_rising&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:57&nbsp;
+    81: &nbsp; &nbsp;&nbsp;signal&nbsp;intr_state_clr&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:64&nbsp;
+    82: &nbsp; &nbsp;&nbsp;signal&nbsp;intr_state_set&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:63&nbsp;
+    83: &nbsp; &nbsp;&nbsp;signal&nbsp;pending_resp&nbsp;:&nbsp;std_logic;&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:75&nbsp;
+    84: &nbsp; &nbsp;&nbsp;signal&nbsp;reg_data_out&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:40&nbsp;
+    85: &nbsp; &nbsp;&nbsp;signal&nbsp;reg_dir&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:41&nbsp;
+    86: &nbsp; &nbsp;&nbsp;signal&nbsp;reg_intr_ctrl_en_falling&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:46&nbsp;
+    87: &nbsp; &nbsp;&nbsp;signal&nbsp;reg_intr_ctrl_en_lvlhigh&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:47&nbsp;
+    88: &nbsp; &nbsp;&nbsp;signal&nbsp;reg_intr_ctrl_en_lvllow&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:48&nbsp;
+    89: &nbsp; &nbsp;&nbsp;signal&nbsp;reg_intr_ctrl_en_rising&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:45&nbsp;
+    90: &nbsp; &nbsp;&nbsp;signal&nbsp;reg_intr_enable&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:43&nbsp;
+    91: &nbsp; &nbsp;&nbsp;signal&nbsp;reg_intr_state&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:42&nbsp;
+    92: &nbsp; &nbsp;&nbsp;signal&nbsp;reg_intr_test&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:44&nbsp;
+    93: &nbsp; &nbsp;&nbsp;signal&nbsp;resp_data&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:76&nbsp;
+    94: &nbsp; &nbsp;&nbsp;signal&nbsp;resp_error&nbsp;:&nbsp;std_logic;&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:78&nbsp;
+    95: &nbsp; &nbsp;&nbsp;signal&nbsp;resp_is_read&nbsp;:&nbsp;std_logic;&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:79&nbsp;
+    96: &nbsp; &nbsp;&nbsp;signal&nbsp;resp_source&nbsp;:&nbsp;unsigned(7&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:77&nbsp;
+    97: &nbsp; &nbsp;&nbsp;signal&nbsp;rising_edge_det&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:54&nbsp;
+    98: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_addr&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:69&nbsp;
+    99: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_error&nbsp;:&nbsp;std_logic;&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:72&nbsp;
+   100: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_is_read&nbsp;:&nbsp;std_logic;&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:68&nbsp;
+   101: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_is_write&nbsp;:&nbsp;std_logic;&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:67&nbsp;
+   102: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_rdata&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:71&nbsp;
+   103: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_req_valid&nbsp;:&nbsp;std_logic;&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:66&nbsp;
+   104: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_source&nbsp;:&nbsp;unsigned(7&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:73&nbsp;
+   105: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_wdata&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;&nbsp;--&nbsp;Declared&nbsp;at&nbsp;../../duts/bastion_gpio/bastion_gpio.sv:70&nbsp;
+   106: &nbsp; &nbsp;&nbsp;&nbsp;
+   107: &nbsp; &nbsp;&nbsp;function&nbsp;Boolean_To_Logic(B&nbsp;:&nbsp;Boolean)&nbsp;return&nbsp;std_logic&nbsp;is&nbsp;
+   108: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   109: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;B&nbsp;then&nbsp;
+   110: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;'1';&nbsp;
+   111: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;else&nbsp;
+   112: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;'0';&nbsp;
+   113: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   114: &nbsp; &nbsp;&nbsp;end&nbsp;function;&nbsp;
+   115: &nbsp; begin&nbsp;
+   116: &nbsp; &nbsp;&nbsp;gpio_o&nbsp;&lt;=&nbsp;gpio_o_Reg;&nbsp;
+   117: &nbsp; &nbsp;&nbsp;gpio_oe_o&nbsp;&lt;=&nbsp;gpio_oe_o_Reg;&nbsp;
+   118: &nbsp; &nbsp;&nbsp;intr_o&nbsp;&lt;=&nbsp;intr_o_Reg;&nbsp;
+   119: &nbsp; &nbsp;&nbsp;tl_a_ready_o&nbsp;&lt;=&nbsp;tl_a_ready_o_Reg;&nbsp;
+   120: &nbsp; &nbsp;&nbsp;tl_d_data_o&nbsp;&lt;=&nbsp;tl_d_data_o_Reg;&nbsp;
+   121: &nbsp; &nbsp;&nbsp;tl_d_error_o&nbsp;&lt;=&nbsp;tl_d_error_o_Reg;&nbsp;
+   122: &nbsp; &nbsp;&nbsp;tl_d_opcode_o&nbsp;&lt;=&nbsp;tl_d_opcode_o_Reg;&nbsp;
+   123: &nbsp; &nbsp;&nbsp;tl_d_source_o&nbsp;&lt;=&nbsp;tl_d_source_o_Reg;&nbsp;
+   124: &nbsp; &nbsp;&nbsp;tl_d_valid_o&nbsp;&lt;=&nbsp;tl_d_valid_o_Reg;&nbsp;
+   125: &nbsp; &nbsp;&nbsp;alert_o&nbsp;&lt;=&nbsp;'0';&nbsp;
+   126: &nbsp; &nbsp;&nbsp;&nbsp;
+   127: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:81)&nbsp;
+   128: &nbsp; &nbsp;&nbsp;process&nbsp;(clk_i,&nbsp;rst_ni)&nbsp;is&nbsp;
+   129: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   130: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(not&nbsp;rst_ni)&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   131: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gpio_sync_q1&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   132: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gpio_sync_q2&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   133: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;elsif&nbsp;rising_edge(clk_i)&nbsp;then&nbsp;
+   134: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gpio_sync_q1&nbsp;&lt;=&nbsp;gpio_i;&nbsp;
+   135: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gpio_sync_q2&nbsp;&lt;=&nbsp;gpio_sync_q1;&nbsp;
+   136: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   137: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   138: &nbsp; &nbsp;&nbsp;&nbsp;
+   139: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:91)&nbsp;
+   140: &nbsp; &nbsp;&nbsp;process&nbsp;(clk_i,&nbsp;rst_ni)&nbsp;is&nbsp;
+   141: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   142: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(not&nbsp;rst_ni)&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   143: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gpio_sync_prev&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   144: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;elsif&nbsp;rising_edge(clk_i)&nbsp;then&nbsp;
+   145: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gpio_sync_prev&nbsp;&lt;=&nbsp;gpio_sync_q2;&nbsp;
+   146: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   147: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   148: &nbsp; &nbsp;&nbsp;&nbsp;
+   149: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:99)&nbsp;
+   150: &nbsp; &nbsp;&nbsp;process&nbsp;(gpio_sync_q2,&nbsp;gpio_sync_prev)&nbsp;is&nbsp;
+   151: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   152: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rising_edge_det&nbsp;&lt;=&nbsp;gpio_sync_q2&nbsp;and&nbsp;(not&nbsp;gpio_sync_prev);&nbsp;
+   153: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;falling_edge_det&nbsp;&lt;=&nbsp;(not&nbsp;gpio_sync_q2)&nbsp;and&nbsp;gpio_sync_prev;&nbsp;
+   154: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   155: &nbsp; &nbsp;&nbsp;&nbsp;
+   156: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:104)&nbsp;
+   157: &nbsp; &nbsp;&nbsp;process&nbsp;(rising_edge_det,&nbsp;reg_intr_ctrl_en_rising,&nbsp;falling_edge_det,&nbsp;reg_intr_ctrl_en_falling,&nbsp;gpio_sync_q2,&nbsp;reg_intr_ctrl_en_lvlhigh,&nbsp;reg_intr_ctrl_en_lvllow)&nbsp;is&nbsp;
+   158: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   159: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;intr_rising&nbsp;&lt;=&nbsp;rising_edge_det&nbsp;and&nbsp;reg_intr_ctrl_en_rising;&nbsp;
+   160: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;intr_falling&nbsp;&lt;=&nbsp;falling_edge_det&nbsp;and&nbsp;reg_intr_ctrl_en_falling;&nbsp;
+   161: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;intr_lvlhigh&nbsp;&lt;=&nbsp;gpio_sync_q2&nbsp;and&nbsp;reg_intr_ctrl_en_lvlhigh;&nbsp;
+   162: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;intr_lvllow&nbsp;&lt;=&nbsp;(not&nbsp;gpio_sync_q2)&nbsp;and&nbsp;reg_intr_ctrl_en_lvllow;&nbsp;
+   163: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   164: &nbsp; &nbsp;&nbsp;&nbsp;
+   165: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:111)&nbsp;
+   166: &nbsp; &nbsp;&nbsp;process&nbsp;(intr_rising,&nbsp;intr_falling,&nbsp;intr_lvlhigh,&nbsp;intr_lvllow)&nbsp;is&nbsp;
+   167: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   168: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;intr_combined&nbsp;&lt;=&nbsp;((intr_rising&nbsp;or&nbsp;intr_falling)&nbsp;or&nbsp;intr_lvlhigh)&nbsp;or&nbsp;intr_lvllow;&nbsp;
+   169: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   170: &nbsp; &nbsp;&nbsp;&nbsp;
+   171: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:115)&nbsp;
+   172: &nbsp; &nbsp;&nbsp;process&nbsp;(intr_combined,&nbsp;reg_intr_test)&nbsp;is&nbsp;
+   173: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   174: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;intr_state_set&nbsp;&lt;=&nbsp;intr_combined&nbsp;or&nbsp;reg_intr_test;&nbsp;
+   175: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   176: &nbsp; &nbsp;&nbsp;&nbsp;
+   177: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:119)&nbsp;
+   178: &nbsp; &nbsp;&nbsp;process&nbsp;is&nbsp;
+   179: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   180: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_req_valid&nbsp;&lt;=&nbsp;tl_a_valid_i&nbsp;and&nbsp;tl_a_ready_o_Reg;&nbsp;
+   181: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;0&nbsp;ns;&nbsp;&nbsp;--&nbsp;Read&nbsp;target&nbsp;of&nbsp;blocking&nbsp;assignment&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:121)&nbsp;
+   182: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_is_write&nbsp;&lt;=&nbsp;Boolean_To_Logic((tl_req_valid&nbsp;=&nbsp;'1')&nbsp;and&nbsp;((tl_a_opcode_i&nbsp;=&nbsp;"000")&nbsp;or&nbsp;(tl_a_opcode_i&nbsp;=&nbsp;"001")));&nbsp;
+   183: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;0&nbsp;ns;&nbsp;&nbsp;--&nbsp;Read&nbsp;target&nbsp;of&nbsp;blocking&nbsp;assignment&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:122)&nbsp;
+   184: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_is_read&nbsp;&lt;=&nbsp;Boolean_To_Logic((tl_req_valid&nbsp;=&nbsp;'1')&nbsp;and&nbsp;(tl_a_opcode_i&nbsp;=&nbsp;"100"));&nbsp;
+   185: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_addr&nbsp;&lt;=&nbsp;tl_a_address_i(2&nbsp;+&nbsp;29&nbsp;downto&nbsp;2)&nbsp;&amp;&nbsp;"00";&nbsp;
+   186: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_wdata&nbsp;&lt;=&nbsp;tl_a_data_i;&nbsp;
+   187: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_source&nbsp;&lt;=&nbsp;tl_a_source_i;&nbsp;
+   188: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;on&nbsp;tl_a_valid_i,&nbsp;tl_a_ready_o_Reg,&nbsp;tl_a_opcode_i,&nbsp;tl_a_address_i,&nbsp;tl_a_data_i,&nbsp;tl_a_source_i;&nbsp;
+   189: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   190: &nbsp; &nbsp;&nbsp;&nbsp;
+   191: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:128)&nbsp;
+   192: &nbsp; &nbsp;&nbsp;process&nbsp;(pending_resp,&nbsp;tl_d_ready_i)&nbsp;is&nbsp;
+   193: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   194: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_ready_o_Reg&nbsp;&lt;=&nbsp;(not&nbsp;pending_resp)&nbsp;or&nbsp;tl_d_ready_i;&nbsp;
+   195: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   196: &nbsp; &nbsp;&nbsp;&nbsp;
+   197: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:132)&nbsp;
+   198: &nbsp; &nbsp;&nbsp;process&nbsp;(tl_addr,&nbsp;gpio_sync_q2,&nbsp;reg_data_out,&nbsp;reg_dir,&nbsp;reg_intr_state,&nbsp;reg_intr_enable,&nbsp;reg_intr_test,&nbsp;reg_intr_ctrl_en_rising,&nbsp;reg_intr_ctrl_en_falling,&nbsp;reg_intr_ctrl_en_lvlhigh,&nbsp;reg_intr_ctrl_en_lvllow)&nbsp;is&nbsp;
+   199: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   200: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_rdata&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   201: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_error&nbsp;&lt;=&nbsp;'0';&nbsp;
+   202: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;tl_addr&nbsp;is&nbsp;
+   203: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"00000000"&nbsp;=&gt;&nbsp;
+   204: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_rdata&nbsp;&lt;=&nbsp;gpio_sync_q2;&nbsp;
+   205: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"00000004"&nbsp;=&gt;&nbsp;
+   206: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_rdata&nbsp;&lt;=&nbsp;reg_data_out;&nbsp;
+   207: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"00000008"&nbsp;=&gt;&nbsp;
+   208: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_rdata&nbsp;&lt;=&nbsp;reg_dir;&nbsp;
+   209: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"0000000c"&nbsp;=&gt;&nbsp;
+   210: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_rdata&nbsp;&lt;=&nbsp;reg_intr_state;&nbsp;
+   211: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"00000010"&nbsp;=&gt;&nbsp;
+   212: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_rdata&nbsp;&lt;=&nbsp;reg_intr_enable;&nbsp;
+   213: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"00000014"&nbsp;=&gt;&nbsp;
+   214: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_rdata&nbsp;&lt;=&nbsp;reg_intr_test;&nbsp;
+   215: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"00000018"&nbsp;=&gt;&nbsp;
+   216: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_rdata&nbsp;&lt;=&nbsp;reg_intr_ctrl_en_rising;&nbsp;
+   217: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"0000001c"&nbsp;=&gt;&nbsp;
+   218: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_rdata&nbsp;&lt;=&nbsp;reg_intr_ctrl_en_falling;&nbsp;
+   219: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"00000020"&nbsp;=&gt;&nbsp;
+   220: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_rdata&nbsp;&lt;=&nbsp;reg_intr_ctrl_en_lvlhigh;&nbsp;
+   221: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"00000024"&nbsp;=&gt;&nbsp;
+   222: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_rdata&nbsp;&lt;=&nbsp;reg_intr_ctrl_en_lvllow;&nbsp;
+   223: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"00000028"&nbsp;=&gt;&nbsp;
+   224: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_rdata&nbsp;&lt;=&nbsp;X"0000"&nbsp;&amp;&nbsp;reg_data_out(0&nbsp;+&nbsp;15&nbsp;downto&nbsp;0);&nbsp;
+   225: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"0000002c"&nbsp;=&gt;&nbsp;
+   226: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_rdata&nbsp;&lt;=&nbsp;X"0000"&nbsp;&amp;&nbsp;reg_data_out(16&nbsp;+&nbsp;15&nbsp;downto&nbsp;16);&nbsp;
+   227: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;others&nbsp;=&gt;&nbsp;
+   228: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_rdata&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   229: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;case;&nbsp;
+   230: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   231: &nbsp; &nbsp;&nbsp;&nbsp;
+   232: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:179)&nbsp;
+   233: &nbsp; &nbsp;&nbsp;process&nbsp;(clk_i,&nbsp;rst_ni)&nbsp;is&nbsp;
+   234: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   235: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(not&nbsp;rst_ni)&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   236: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pending_resp&nbsp;&lt;=&nbsp;'0';&nbsp;
+   237: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resp_data&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   238: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resp_source&nbsp;&lt;=&nbsp;X"00";&nbsp;
+   239: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resp_error&nbsp;&lt;=&nbsp;'0';&nbsp;
+   240: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resp_is_read&nbsp;&lt;=&nbsp;'0';&nbsp;
+   241: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;elsif&nbsp;rising_edge(clk_i)&nbsp;then&nbsp;
+   242: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(pending_resp&nbsp;and&nbsp;tl_d_ready_i)&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   243: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pending_resp&nbsp;&lt;=&nbsp;'0';&nbsp;
+   244: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   245: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;tl_req_valid&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   246: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pending_resp&nbsp;&lt;=&nbsp;'1';&nbsp;
+   247: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resp_data&nbsp;&lt;=&nbsp;tl_rdata;&nbsp;
+   248: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resp_source&nbsp;&lt;=&nbsp;tl_source;&nbsp;
+   249: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resp_error&nbsp;&lt;=&nbsp;tl_error;&nbsp;
+   250: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resp_is_read&nbsp;&lt;=&nbsp;tl_is_read;&nbsp;
+   251: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   252: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   253: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   254: &nbsp; &nbsp;&nbsp;&nbsp;
+   255: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:200)&nbsp;
+   256: &nbsp; &nbsp;&nbsp;process&nbsp;(pending_resp,&nbsp;resp_data,&nbsp;resp_source,&nbsp;resp_error,&nbsp;resp_is_read)&nbsp;is&nbsp;
+   257: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   258: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_valid_o_Reg&nbsp;&lt;=&nbsp;pending_resp;&nbsp;
+   259: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_data_o_Reg&nbsp;&lt;=&nbsp;resp_data;&nbsp;
+   260: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_source_o_Reg&nbsp;&lt;=&nbsp;resp_source;&nbsp;
+   261: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_error_o_Reg&nbsp;&lt;=&nbsp;resp_error;&nbsp;
+   262: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;resp_is_read&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   263: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_d_opcode_o_Reg&nbsp;&lt;=&nbsp;"001";&nbsp;
+   264: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;else&nbsp;
+   265: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_d_opcode_o_Reg&nbsp;&lt;=&nbsp;"000";&nbsp;
+   266: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   267: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   268: &nbsp; &nbsp;&nbsp;&nbsp;
+   269: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:208)&nbsp;
+   270: &nbsp; &nbsp;&nbsp;process&nbsp;(clk_i,&nbsp;rst_ni)&nbsp;is&nbsp;
+   271: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;variable&nbsp;i&nbsp;:&nbsp;signed(31&nbsp;downto&nbsp;0);&nbsp;
+   272: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   273: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(not&nbsp;rst_ni)&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   274: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_data_out&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   275: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;elsif&nbsp;rising_edge(clk_i)&nbsp;then&nbsp;
+   276: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;tl_is_write&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   277: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;tl_addr&nbsp;is&nbsp;
+   278: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"00000004"&nbsp;=&gt;&nbsp;
+   279: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_data_out&nbsp;&lt;=&nbsp;tl_wdata;&nbsp;
+   280: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"00000028"&nbsp;=&gt;&nbsp;
+   281: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i&nbsp;:=&nbsp;X"00000000";&nbsp;
+   282: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while&nbsp;i&nbsp;&lt;&nbsp;X"00000010"&nbsp;loop&nbsp;
+   283: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;tl_wdata(To_Integer((i&nbsp;+&nbsp;X"00000010")))&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   284: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_data_out(To_Integer(i))&nbsp;&lt;=&nbsp;tl_wdata(To_Integer(i));&nbsp;
+   285: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   286: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i&nbsp;:=&nbsp;i&nbsp;+&nbsp;X"00000001";&nbsp;
+   287: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;loop;&nbsp;
+   288: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;X"0000002c"&nbsp;=&gt;&nbsp;
+   289: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i&nbsp;:=&nbsp;X"00000000";&nbsp;
+   290: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while&nbsp;i&nbsp;&lt;&nbsp;X"00000010"&nbsp;loop&nbsp;
+   291: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;tl_wdata(To_Integer((i&nbsp;+&nbsp;X"00000010")))&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   292: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_data_out(To_Integer(i&nbsp;+&nbsp;X"00000010"))&nbsp;&lt;=&nbsp;tl_wdata(To_Integer(i));&nbsp;
+   293: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   294: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i&nbsp;:=&nbsp;i&nbsp;+&nbsp;X"00000001";&nbsp;
+   295: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;loop;&nbsp;
+   296: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;when&nbsp;others&nbsp;=&gt;&nbsp;
+   297: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;null;&nbsp;
+   298: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;case;&nbsp;
+   299: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   300: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   301: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   302: &nbsp; &nbsp;&nbsp;&nbsp;
+   303: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:237)&nbsp;
+   304: &nbsp; &nbsp;&nbsp;process&nbsp;(clk_i,&nbsp;rst_ni)&nbsp;is&nbsp;
+   305: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   306: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(not&nbsp;rst_ni)&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   307: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_dir&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   308: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;elsif&nbsp;rising_edge(clk_i)&nbsp;then&nbsp;
+   309: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(tl_is_write&nbsp;=&nbsp;'1')&nbsp;and&nbsp;(tl_addr&nbsp;=&nbsp;X"00000008")&nbsp;then&nbsp;
+   310: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_dir&nbsp;&lt;=&nbsp;tl_wdata;&nbsp;
+   311: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   312: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   313: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   314: &nbsp; &nbsp;&nbsp;&nbsp;
+   315: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:245)&nbsp;
+   316: &nbsp; &nbsp;&nbsp;process&nbsp;(clk_i,&nbsp;rst_ni)&nbsp;is&nbsp;
+   317: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   318: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(not&nbsp;rst_ni)&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   319: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_enable&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   320: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;elsif&nbsp;rising_edge(clk_i)&nbsp;then&nbsp;
+   321: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(tl_is_write&nbsp;=&nbsp;'1')&nbsp;and&nbsp;(tl_addr&nbsp;=&nbsp;X"00000010")&nbsp;then&nbsp;
+   322: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_enable&nbsp;&lt;=&nbsp;tl_wdata;&nbsp;
+   323: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   324: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   325: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   326: &nbsp; &nbsp;&nbsp;&nbsp;
+   327: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:253)&nbsp;
+   328: &nbsp; &nbsp;&nbsp;process&nbsp;(clk_i,&nbsp;rst_ni)&nbsp;is&nbsp;
+   329: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   330: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(not&nbsp;rst_ni)&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   331: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_test&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   332: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;elsif&nbsp;rising_edge(clk_i)&nbsp;then&nbsp;
+   333: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(tl_is_write&nbsp;=&nbsp;'1')&nbsp;and&nbsp;(tl_addr&nbsp;=&nbsp;X"00000014")&nbsp;then&nbsp;
+   334: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_test&nbsp;&lt;=&nbsp;tl_wdata;&nbsp;
+   335: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else&nbsp;
+   336: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_test&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   337: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   338: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   339: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   340: &nbsp; &nbsp;&nbsp;&nbsp;
+   341: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:265)&nbsp;
+   342: &nbsp; &nbsp;&nbsp;process&nbsp;(clk_i,&nbsp;rst_ni)&nbsp;is&nbsp;
+   343: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   344: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(not&nbsp;rst_ni)&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   345: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_ctrl_en_rising&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   346: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;elsif&nbsp;rising_edge(clk_i)&nbsp;then&nbsp;
+   347: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(tl_is_write&nbsp;=&nbsp;'1')&nbsp;and&nbsp;(tl_addr&nbsp;=&nbsp;X"00000018")&nbsp;then&nbsp;
+   348: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_ctrl_en_rising&nbsp;&lt;=&nbsp;tl_wdata;&nbsp;
+   349: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   350: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   351: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   352: &nbsp; &nbsp;&nbsp;&nbsp;
+   353: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:273)&nbsp;
+   354: &nbsp; &nbsp;&nbsp;process&nbsp;(clk_i,&nbsp;rst_ni)&nbsp;is&nbsp;
+   355: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   356: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(not&nbsp;rst_ni)&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   357: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_ctrl_en_falling&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   358: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;elsif&nbsp;rising_edge(clk_i)&nbsp;then&nbsp;
+   359: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(tl_is_write&nbsp;=&nbsp;'1')&nbsp;and&nbsp;(tl_addr&nbsp;=&nbsp;X"0000001c")&nbsp;then&nbsp;
+   360: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_ctrl_en_falling&nbsp;&lt;=&nbsp;tl_wdata;&nbsp;
+   361: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   362: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   363: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   364: &nbsp; &nbsp;&nbsp;&nbsp;
+   365: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:281)&nbsp;
+   366: &nbsp; &nbsp;&nbsp;process&nbsp;(clk_i,&nbsp;rst_ni)&nbsp;is&nbsp;
+   367: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   368: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(not&nbsp;rst_ni)&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   369: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_ctrl_en_lvlhigh&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   370: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;elsif&nbsp;rising_edge(clk_i)&nbsp;then&nbsp;
+   371: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(tl_is_write&nbsp;=&nbsp;'1')&nbsp;and&nbsp;(tl_addr&nbsp;=&nbsp;X"00000020")&nbsp;then&nbsp;
+   372: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_ctrl_en_lvlhigh&nbsp;&lt;=&nbsp;tl_wdata;&nbsp;
+   373: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   374: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   375: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   376: &nbsp; &nbsp;&nbsp;&nbsp;
+   377: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:289)&nbsp;
+   378: &nbsp; &nbsp;&nbsp;process&nbsp;(clk_i,&nbsp;rst_ni)&nbsp;is&nbsp;
+   379: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   380: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(not&nbsp;rst_ni)&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   381: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_ctrl_en_lvllow&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   382: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;elsif&nbsp;rising_edge(clk_i)&nbsp;then&nbsp;
+   383: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(tl_is_write&nbsp;=&nbsp;'1')&nbsp;and&nbsp;(tl_addr&nbsp;=&nbsp;X"00000024")&nbsp;then&nbsp;
+   384: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_ctrl_en_lvllow&nbsp;&lt;=&nbsp;tl_wdata;&nbsp;
+   385: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   386: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   387: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   388: &nbsp; &nbsp;&nbsp;&nbsp;
+   389: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:297)&nbsp;
+   390: &nbsp; &nbsp;&nbsp;process&nbsp;(clk_i,&nbsp;rst_ni)&nbsp;is&nbsp;
+   391: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   392: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(not&nbsp;rst_ni)&nbsp;=&nbsp;'1'&nbsp;then&nbsp;
+   393: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_state&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   394: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;elsif&nbsp;rising_edge(clk_i)&nbsp;then&nbsp;
+   395: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reg_intr_state&nbsp;&lt;=&nbsp;(reg_intr_state&nbsp;or&nbsp;intr_state_set)&nbsp;and&nbsp;(not&nbsp;intr_state_clr);&nbsp;
+   396: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   397: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   398: &nbsp; &nbsp;&nbsp;&nbsp;
+   399: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:305)&nbsp;
+   400: &nbsp; &nbsp;&nbsp;process&nbsp;(tl_is_write,&nbsp;tl_addr,&nbsp;tl_wdata)&nbsp;is&nbsp;
+   401: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   402: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;intr_state_clr&nbsp;&lt;=&nbsp;X"00000000";&nbsp;
+   403: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(tl_is_write&nbsp;=&nbsp;'1')&nbsp;and&nbsp;(tl_addr&nbsp;=&nbsp;X"0000000c")&nbsp;then&nbsp;
+   404: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;intr_state_clr&nbsp;&lt;=&nbsp;tl_wdata;&nbsp;
+   405: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;&nbsp;
+   406: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   407: &nbsp; &nbsp;&nbsp;&nbsp;
+   408: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:312)&nbsp;
+   409: &nbsp; &nbsp;&nbsp;process&nbsp;(reg_intr_state,&nbsp;reg_intr_enable)&nbsp;is&nbsp;
+   410: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   411: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;intr_o_Reg&nbsp;&lt;=&nbsp;reg_intr_state&nbsp;and&nbsp;reg_intr_enable;&nbsp;
+   412: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   413: &nbsp; &nbsp;&nbsp;&nbsp;
+   414: &nbsp; &nbsp;&nbsp;--&nbsp;Generated&nbsp;from&nbsp;always&nbsp;process&nbsp;in&nbsp;bastion_gpio&nbsp;(../../duts/bastion_gpio/bastion_gpio.sv:316)&nbsp;
+   415: &nbsp; &nbsp;&nbsp;process&nbsp;(reg_data_out,&nbsp;reg_dir)&nbsp;is&nbsp;
+   416: &nbsp; &nbsp;&nbsp;begin&nbsp;
+   417: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;gpio_o_Reg&nbsp;&lt;=&nbsp;reg_data_out;&nbsp;
+   418: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;gpio_oe_o_Reg&nbsp;&lt;=&nbsp;reg_dir;&nbsp;
+   419: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   420: &nbsp; end&nbsp;architecture;&nbsp;
+   421: &nbsp; &nbsp;
+</code></pre>

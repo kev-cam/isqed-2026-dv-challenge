@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NVC code coverage report
+</title>
+  <style>
+   header {
+      padding: 30px;
+      text-align: center;
+      font-size: 35px;
+   }
+   h2 {
+      word-wrap: break-word;
+      width:75%
+   }
+   h3 {
+      word-wrap: break-word;
+      margin-bottom: 0px;
+   }
+   hr {
+      border:none;
+      height: 2px;
+      background: black;
+   }
+   footer{
+      display: table;
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+   }
+   nav {
+      float: left;
+      background-color: #ccc;
+      width: 15%;
+      overflow: auto; 
+      padding: 10px;
+      margin-top: 100px;
+   }
+   table {
+     table-layout: fixed;   }
+   table, th, td {
+     border: 2px solid black;
+     border-collapse: collapse;
+     word-wrap: break-word;
+   }
+   nav details details {
+     margin-left: 1rem;
+   }
+   nav details > a {
+     padding-left: 1.9rem;
+     display: block;
+   }
+   nav summary {
+     display: inline-flex;
+     cursor: pointer;
+     align-items: center;
+   }
+   nav summary::before {
+     content: '▶';
+     font-size: 0.7em;
+     margin-right: 0.4em;
+   }
+   nav details[open] > summary::before {
+     transform: rotate(90deg);
+   }
+   .tabcontent {
+     display: none;
+     padding: 0px 0px;
+     border: 2px solid #ccc;
+     border-top: none;
+     word-wrap: break-word;
+   }
+   .tab {
+     overflow: hidden;
+     border: none;
+     margin-left: 20%;
+     margin-top: 10px;
+   }
+   .tab button.active {
+     background-color: #ccc;
+   }
+   .tab button:hover {
+     background-color: #ddd;
+   }
+   .tab button {
+     background-color: inherit;
+     float: left;
+     margin-left: 20px;
+     border: 2px solid black;
+     cursor: pointer;
+     padding: 14px 16px;
+     font-size: 17px;
+   }
+   .cbg:hover {
+     background-color: #dddddd;
+   }
+   .cbg {
+     background-color: #bbbbbb;
+   }
+   .cbt {
+     margin-top: 8px;
+   }
+   .cbt th {
+     background-color: #bbbbbb;
+     text-align: center;
+    }
+   .cbt td, .cbt th {
+     width:50px;
+     text-align: center;
+    }
+   .cbt td + td, .cbt th + th { width:150px; }
+   .cbt td + td + td, .cbt th + th + th { width:150px; }
+   .cbt td + td + td + td, .cbt th + th + th + th { width:150px; }
+   .percent100 { background-color: #00cc00; }
+   .percent90 { background-color: #e6e600; }
+   .percent80 { background-color: #ff9900; }
+   .percent0 { background-color: #ff0000; }
+   .percentna { background-color: #aaaaaa; }
+   .nav-sel { font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<header>NVC code coverage report
+</header>
+
+<h2 style="text-align: left;">
+   File:&nbsp; tb_5ops.vhd
+</h2><pre><code>     0: &nbsp; library&nbsp;ieee;&nbsp;use&nbsp;ieee.std_logic_1164.all;&nbsp;use&nbsp;ieee.numeric_std.all;&nbsp;
+     1: &nbsp; library&nbsp;sv2vhdl;&nbsp;use&nbsp;sv2vhdl.sv_display_pkg.all;&nbsp;use&nbsp;sv2vhdl.sv_analog_pkg.all;&nbsp;
+     2: &nbsp; entity&nbsp;tb_5ops&nbsp;is&nbsp;end&nbsp;entity;&nbsp;
+     3: &nbsp; architecture&nbsp;test&nbsp;of&nbsp;tb_5ops&nbsp;is&nbsp;
+     4: &nbsp; &nbsp;&nbsp;signal&nbsp;clk&nbsp;:&nbsp;std_logic&nbsp;:=&nbsp;'0';&nbsp;signal&nbsp;rst_n&nbsp;:&nbsp;std_logic&nbsp;:=&nbsp;'0';&nbsp;
+     5: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_valid,&nbsp;tl_a_ready,&nbsp;tl_d_valid,&nbsp;tl_d_ready,&nbsp;tl_d_error&nbsp;:&nbsp;std_logic&nbsp;:=&nbsp;'0';&nbsp;
+     6: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_opcode,&nbsp;tl_d_opcode&nbsp;:&nbsp;unsigned(2&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;"000";&nbsp;
+     7: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_address,&nbsp;tl_a_data,&nbsp;tl_d_data&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;(others&nbsp;=&gt;&nbsp;'0');&nbsp;
+     8: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_mask&nbsp;:&nbsp;unsigned(3&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;"1111";&nbsp;
+     9: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_source,&nbsp;tl_d_source&nbsp;:&nbsp;unsigned(7&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;(others&nbsp;=&gt;&nbsp;'0');&nbsp;
+    10: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_size&nbsp;:&nbsp;unsigned(1&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;"10";&nbsp;
+    11: &nbsp; &nbsp;&nbsp;signal&nbsp;gpio_i_sig&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;(others&nbsp;=&gt;&nbsp;'0');&nbsp;
+    12: &nbsp; begin&nbsp;
+    13: &nbsp; &nbsp;&nbsp;clk&nbsp;&lt;=&nbsp;not&nbsp;clk&nbsp;after&nbsp;5&nbsp;ns;&nbsp;
+    14: &nbsp; &nbsp;&nbsp;dut:&nbsp;entity&nbsp;work.bastion_gpio&nbsp;port&nbsp;map&nbsp;(&nbsp;
+    15: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;clk_i=&gt;clk,&nbsp;rst_ni=&gt;rst_n,&nbsp;tl_a_valid_i=&gt;tl_a_valid,&nbsp;tl_a_ready_o=&gt;tl_a_ready,&nbsp;
+    16: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_opcode_i=&gt;tl_a_opcode,&nbsp;tl_a_address_i=&gt;tl_a_address,&nbsp;tl_a_data_i=&gt;tl_a_data,&nbsp;
+    17: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_mask_i=&gt;tl_a_mask,&nbsp;tl_a_source_i=&gt;tl_a_source,&nbsp;tl_a_size_i=&gt;tl_a_size,&nbsp;
+    18: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_valid_o=&gt;tl_d_valid,&nbsp;tl_d_ready_i=&gt;tl_d_ready,&nbsp;tl_d_opcode_o=&gt;tl_d_opcode,&nbsp;
+    19: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_data_o=&gt;tl_d_data,&nbsp;tl_d_source_o=&gt;tl_d_source,&nbsp;tl_d_error_o=&gt;tl_d_error,&nbsp;
+    20: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;gpio_i=&gt;gpio_i_sig);&nbsp;
+    21: &nbsp; &nbsp;&nbsp;process&nbsp;begin&nbsp;
+    22: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rst_n&nbsp;&lt;=&nbsp;'0';&nbsp;wait&nbsp;for&nbsp;50&nbsp;ns;&nbsp;rst_n&nbsp;&lt;=&nbsp;'1';&nbsp;wait&nbsp;for&nbsp;20&nbsp;ns;&nbsp;
+    23: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;5&nbsp;writes&nbsp;
+    24: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_ready&lt;='1';&nbsp;tl_a_valid&lt;='1';&nbsp;tl_a_opcode&lt;="000";&nbsp;tl_a_address&lt;=x"00000008";&nbsp;tl_a_data&lt;=x"FFFFFFFF";&nbsp;
+    25: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_a_valid&lt;='0';&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_d_ready&lt;='0';&nbsp;
+    26: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_ready&lt;='1';&nbsp;tl_a_valid&lt;='1';&nbsp;tl_a_opcode&lt;="000";&nbsp;tl_a_address&lt;=x"00000004";&nbsp;tl_a_data&lt;=x"AAAA5555";&nbsp;
+    27: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_a_valid&lt;='0';&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_d_ready&lt;='0';&nbsp;
+    28: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_ready&lt;='1';&nbsp;tl_a_valid&lt;='1';&nbsp;tl_a_opcode&lt;="000";&nbsp;tl_a_address&lt;=x"00000004";&nbsp;tl_a_data&lt;=x"5555AAAA";&nbsp;
+    29: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_a_valid&lt;='0';&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_d_ready&lt;='0';&nbsp;
+    30: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_ready&lt;='1';&nbsp;tl_a_valid&lt;='1';&nbsp;tl_a_opcode&lt;="000";&nbsp;tl_a_address&lt;=x"00000004";&nbsp;tl_a_data&lt;=x"FFFFFFFF";&nbsp;
+    31: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_a_valid&lt;='0';&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_d_ready&lt;='0';&nbsp;
+    32: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_ready&lt;='1';&nbsp;tl_a_valid&lt;='1';&nbsp;tl_a_opcode&lt;="100";&nbsp;tl_a_address&lt;=x"00000004";&nbsp;tl_a_data&lt;=x"00000000";&nbsp;
+    33: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_a_valid&lt;='0';&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_d_ready&lt;='0';&nbsp;
+    34: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;report&nbsp;"5ops&nbsp;done"&nbsp;severity&nbsp;note;&nbsp;
+    35: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;GPIO&nbsp;input&nbsp;change&nbsp;
+    36: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_ready&lt;='1';&nbsp;tl_a_valid&lt;='1';&nbsp;tl_a_opcode&lt;="000";&nbsp;tl_a_address&lt;=x"00000008";&nbsp;tl_a_data&lt;=x"00000000";&nbsp;
+    37: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_a_valid&lt;='0';&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_d_ready&lt;='0';&nbsp;
+    38: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;gpio_i_sig&nbsp;&lt;=&nbsp;x"DEADBEEF";&nbsp;wait&nbsp;for&nbsp;40&nbsp;ns;&nbsp;
+    39: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_ready&lt;='1';&nbsp;tl_a_valid&lt;='1';&nbsp;tl_a_opcode&lt;="100";&nbsp;tl_a_address&lt;=x"00000000";&nbsp;tl_a_data&lt;=x"00000000";&nbsp;
+    40: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_a_valid&lt;='0';&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_d_ready&lt;='0';&nbsp;
+    41: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;report&nbsp;"input&nbsp;done"&nbsp;severity&nbsp;note;&nbsp;
+    42: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Rising&nbsp;edge&nbsp;interrupt&nbsp;
+    43: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_ready&lt;='1';&nbsp;tl_a_valid&lt;='1';&nbsp;tl_a_opcode&lt;="000";&nbsp;tl_a_address&lt;=x"00000018";&nbsp;tl_a_data&lt;=x"FFFFFFFF";&nbsp;
+    44: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_a_valid&lt;='0';&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_d_ready&lt;='0';&nbsp;
+    45: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;gpio_i_sig&nbsp;&lt;=&nbsp;x"FFFFFFFF";&nbsp;wait&nbsp;for&nbsp;40&nbsp;ns;&nbsp;
+    46: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_ready&lt;='1';&nbsp;tl_a_valid&lt;='1';&nbsp;tl_a_opcode&lt;="100";&nbsp;tl_a_address&lt;=x"0000000C";&nbsp;tl_a_data&lt;=x"00000000";&nbsp;
+    47: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_a_valid&lt;='0';&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_d_ready&lt;='0';&nbsp;
+    48: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;report&nbsp;"intr&nbsp;done"&nbsp;severity&nbsp;note;&nbsp;
+    49: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;std.env.finish;&nbsp;
+    50: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+    51: &nbsp; end&nbsp;architecture;&nbsp;
+</code></pre>
