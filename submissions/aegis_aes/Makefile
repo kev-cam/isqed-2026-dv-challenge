@@ -3,7 +3,7 @@ PWD=$(shell pwd)
 PROJ_ROOT=$(PWD)/../..
 VERILOG_SOURCES = $(PROJ_ROOT)/duts/common/dv_common_pkg.sv $(PROJ_ROOT)/duts/aegis_aes/aegis_aes.sv
 TOPLEVEL = aegis_aes
-MODULE = test_vplan
+MODULE = test_vplan,test_coverage_close
 SIM ?= icarus
 ifeq ($(SIM),icarus)
   COMPILE_ARGS = -g2012
