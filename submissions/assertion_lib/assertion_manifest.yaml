@@ -1,0 +1,70 @@
+team_name: "kev-cam"
+task_id: "1.4"
+simulator: "verilator"
+timestamp: "2026-04-06T22:00:00Z"
+
+assertion_files:
+  - file: tl_ul_assertions.sv
+    description: "Shared TL-UL bus protocol assertions (handshake, stability, opcode validity)"
+    assertions: 17
+    cover_properties: 5
+    applies_to: [nexus_uart, bastion_gpio, warden_timer, citadel_spi, aegis_aes, sentinel_hmac, rampart_i2c]
+
+  - file: nexus_uart_assertions.sv
+    description: "UART functional assertions (alert, intr, TX idle, X-checks)"
+    assertions: 5
+    cover_properties: 5
+    applies_to: [nexus_uart]
+
+  - file: bastion_gpio_assertions.sv
+    description: "GPIO functional assertions (reset state, X-checks, alert)"
+    assertions: 6
+    cover_properties: 5
+    applies_to: [bastion_gpio]
+
+  - file: warden_timer_assertions.sv
+    description: "Timer functional assertions (reset, intr, alert)"
+    assertions: 4
+    cover_properties: 4
+    applies_to: [warden_timer]
+
+  - file: citadel_spi_assertions.sv
+    description: "SPI functional assertions (CS reset, X-checks)"
+    assertions: 6
+    cover_properties: 4
+    applies_to: [citadel_spi]
+
+  - file: aegis_aes_assertions.sv
+    description: "AES functional assertions (reset, X-checks)"
+    assertions: 3
+    cover_properties: 1
+    applies_to: [aegis_aes]
+
+  - file: sentinel_hmac_assertions.sv
+    description: "HMAC functional assertions (reset, X-checks, intr coverage)"
+    assertions: 3
+    cover_properties: 3
+    applies_to: [sentinel_hmac]
+
+  - file: rampart_i2c_assertions.sv
+    description: "I2C functional assertions (line release on reset, X-checks)"
+    assertions: 6
+    cover_properties: 4
+    applies_to: [rampart_i2c]
+
+binding_template: |
+  // Bind TL-UL assertions to any DUT:
+  bind nexus_uart tl_ul_assertions u_tl_ul_asserts(.*);
+  bind nexus_uart nexus_uart_assertions u_uart_asserts(.*);
+
+total_assertions: 50
+total_cover_properties: 31
+
+methodology: |
+  Mix of spec-driven (TL-UL protocol) and DUT-specific (reset state, X-checks)
+  assertions. The TL-UL bundle is bound to all 7 DUTs. Per-DUT assertions
+  cover output validity, reset state, and interrupt observability.
+
+  We also explored Z3-based invariant mining (cover_solve --mine) but found
+  that bounded-reachability mining produces invariants only valid within the
+  unrolled depth. The explicit spec-driven approach gives stronger guarantees.
