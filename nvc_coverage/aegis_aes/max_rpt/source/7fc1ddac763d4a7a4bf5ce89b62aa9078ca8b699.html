@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NVC code coverage report
+</title>
+  <style>
+   header {
+      padding: 30px;
+      text-align: center;
+      font-size: 35px;
+   }
+   h2 {
+      word-wrap: break-word;
+      width:75%
+   }
+   h3 {
+      word-wrap: break-word;
+      margin-bottom: 0px;
+   }
+   hr {
+      border:none;
+      height: 2px;
+      background: black;
+   }
+   footer{
+      display: table;
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+   }
+   nav {
+      float: left;
+      background-color: #ccc;
+      width: 15%;
+      overflow: auto; 
+      padding: 10px;
+      margin-top: 100px;
+   }
+   table {
+     table-layout: fixed;   }
+   table, th, td {
+     border: 2px solid black;
+     border-collapse: collapse;
+     word-wrap: break-word;
+   }
+   nav details details {
+     margin-left: 1rem;
+   }
+   nav details > a {
+     padding-left: 1.9rem;
+     display: block;
+   }
+   nav summary {
+     display: inline-flex;
+     cursor: pointer;
+     align-items: center;
+   }
+   nav summary::before {
+     content: '▶';
+     font-size: 0.7em;
+     margin-right: 0.4em;
+   }
+   nav details[open] > summary::before {
+     transform: rotate(90deg);
+   }
+   .tabcontent {
+     display: none;
+     padding: 0px 0px;
+     border: 2px solid #ccc;
+     border-top: none;
+     word-wrap: break-word;
+   }
+   .tab {
+     overflow: hidden;
+     border: none;
+     margin-left: 20%;
+     margin-top: 10px;
+   }
+   .tab button.active {
+     background-color: #ccc;
+   }
+   .tab button:hover {
+     background-color: #ddd;
+   }
+   .tab button {
+     background-color: inherit;
+     float: left;
+     margin-left: 20px;
+     border: 2px solid black;
+     cursor: pointer;
+     padding: 14px 16px;
+     font-size: 17px;
+   }
+   .cbg:hover {
+     background-color: #dddddd;
+   }
+   .cbg {
+     background-color: #bbbbbb;
+   }
+   .cbt {
+     margin-top: 8px;
+   }
+   .cbt th {
+     background-color: #bbbbbb;
+     text-align: center;
+    }
+   .cbt td, .cbt th {
+     width:50px;
+     text-align: center;
+    }
+   .cbt td + td, .cbt th + th { width:150px; }
+   .cbt td + td + td, .cbt th + th + th { width:150px; }
+   .cbt td + td + td + td, .cbt th + th + th + th { width:150px; }
+   .percent100 { background-color: #00cc00; }
+   .percent90 { background-color: #e6e600; }
+   .percent80 { background-color: #ff9900; }
+   .percent0 { background-color: #ff0000; }
+   .percentna { background-color: #aaaaaa; }
+   .nav-sel { font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<header>NVC code coverage report
+</header>
+
+<h2 style="text-align: left;">
+   File:&nbsp; tb_max.vhd
+</h2><pre><code>     0: &nbsp; --&nbsp;AES&nbsp;NVC&nbsp;TB&nbsp;with&nbsp;many&nbsp;encryptions&nbsp;to&nbsp;push&nbsp;S-box&nbsp;coverage&nbsp;
+     1: &nbsp; library&nbsp;ieee;&nbsp;use&nbsp;ieee.std_logic_1164.all;&nbsp;use&nbsp;ieee.numeric_std.all;&nbsp;
+     2: &nbsp; library&nbsp;sv2vhdl;&nbsp;use&nbsp;sv2vhdl.sv_display_pkg.all;&nbsp;use&nbsp;sv2vhdl.sv_analog_pkg.all;&nbsp;
+     3: &nbsp; &nbsp;
+     4: &nbsp; entity&nbsp;tb_max&nbsp;is&nbsp;end&nbsp;entity;&nbsp;
+     5: &nbsp; architecture&nbsp;test&nbsp;of&nbsp;tb_max&nbsp;is&nbsp;
+     6: &nbsp; &nbsp;&nbsp;signal&nbsp;clk&nbsp;:&nbsp;std_logic&nbsp;:=&nbsp;'0';&nbsp;
+     7: &nbsp; &nbsp;&nbsp;signal&nbsp;rst_n&nbsp;:&nbsp;std_logic&nbsp;:=&nbsp;'0';&nbsp;
+     8: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_valid,&nbsp;tl_a_ready,&nbsp;tl_d_valid,&nbsp;tl_d_ready,&nbsp;tl_d_error&nbsp;:&nbsp;std_logic&nbsp;:=&nbsp;'0';&nbsp;
+     9: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_opcode,&nbsp;tl_d_opcode&nbsp;:&nbsp;unsigned(2&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;"000";&nbsp;
+    10: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_address,&nbsp;tl_a_data,&nbsp;tl_d_data&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;(others&nbsp;=&gt;&nbsp;'0');&nbsp;
+    11: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_mask&nbsp;:&nbsp;unsigned(3&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;"1111";&nbsp;
+    12: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_source,&nbsp;tl_d_source&nbsp;:&nbsp;unsigned(7&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;(others&nbsp;=&gt;&nbsp;'0');&nbsp;
+    13: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_size&nbsp;:&nbsp;unsigned(1&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;"10";&nbsp;
+    14: &nbsp; begin&nbsp;
+    15: &nbsp; &nbsp;&nbsp;clk&nbsp;&lt;=&nbsp;not&nbsp;clk&nbsp;after&nbsp;5&nbsp;ns;&nbsp;
+    16: &nbsp; &nbsp;&nbsp;dut:&nbsp;entity&nbsp;work.aegis_aes&nbsp;port&nbsp;map&nbsp;(&nbsp;
+    17: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;clk_i=&gt;clk,&nbsp;rst_ni=&gt;rst_n,&nbsp;
+    18: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_valid_i=&gt;tl_a_valid,&nbsp;tl_a_ready_o=&gt;tl_a_ready,&nbsp;
+    19: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_opcode_i=&gt;tl_a_opcode,&nbsp;tl_a_address_i=&gt;tl_a_address,&nbsp;
+    20: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_data_i=&gt;tl_a_data,&nbsp;tl_a_mask_i=&gt;tl_a_mask,&nbsp;
+    21: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source_i=&gt;tl_a_source,&nbsp;tl_a_size_i=&gt;tl_a_size,&nbsp;
+    22: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_valid_o=&gt;tl_d_valid,&nbsp;tl_d_ready_i=&gt;tl_d_ready,&nbsp;
+    23: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_opcode_o=&gt;tl_d_opcode,&nbsp;tl_d_data_o=&gt;tl_d_data,&nbsp;
+    24: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_source_o=&gt;tl_d_source,&nbsp;tl_d_error_o=&gt;tl_d_error);&nbsp;
+    25: &nbsp; &nbsp;
+    26: &nbsp; &nbsp;&nbsp;process&nbsp;
+    27: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;procedure&nbsp;tl_op(opcode&nbsp;:&nbsp;unsigned(2&nbsp;downto&nbsp;0);&nbsp;addr&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;data&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0))&nbsp;is&nbsp;
+    28: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;begin&nbsp;
+    29: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_d_ready&nbsp;&lt;=&nbsp;'1';&nbsp;tl_a_valid&nbsp;&lt;=&nbsp;'1';&nbsp;tl_a_opcode&nbsp;&lt;=&nbsp;opcode;&nbsp;
+    30: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_a_address&nbsp;&lt;=&nbsp;addr;&nbsp;tl_a_data&nbsp;&lt;=&nbsp;data;&nbsp;
+    31: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;
+    32: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_a_valid&nbsp;&lt;=&nbsp;'0';&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;tl_d_ready&nbsp;&lt;=&nbsp;'0';&nbsp;
+    33: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;procedure;&nbsp;
+    34: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;procedure&nbsp;wr(a&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;d&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0))&nbsp;is&nbsp;begin&nbsp;tl_op("000",&nbsp;a,&nbsp;d);&nbsp;end&nbsp;procedure;&nbsp;
+    35: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;procedure&nbsp;rd(a&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0))&nbsp;is&nbsp;begin&nbsp;tl_op("100",&nbsp;a,&nbsp;x"00000000");&nbsp;end&nbsp;procedure;&nbsp;
+    36: &nbsp; &nbsp;
+    37: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Encrypt&nbsp;one&nbsp;block:&nbsp;assumes&nbsp;key&nbsp;is&nbsp;already&nbsp;loaded&nbsp;
+    38: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;procedure&nbsp;encrypt_block(d0,&nbsp;d1,&nbsp;d2,&nbsp;d3&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0))&nbsp;is&nbsp;
+    39: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;begin&nbsp;
+    40: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000020",&nbsp;d0);&nbsp;
+    41: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000024",&nbsp;d1);&nbsp;
+    42: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000028",&nbsp;d2);&nbsp;
+    43: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000002C",&nbsp;d3);&nbsp;
+    44: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000004",&nbsp;x"00000001");&nbsp;&nbsp;--&nbsp;TRIGGER&nbsp;
+    45: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;3000&nbsp;ns;&nbsp;
+    46: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000030");&nbsp;
+    47: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000034");&nbsp;
+    48: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000038");&nbsp;
+    49: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rd(x"0000003C");&nbsp;
+    50: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;procedure;&nbsp;
+    51: &nbsp; &nbsp;&nbsp;begin&nbsp;
+    52: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rst_n&nbsp;&lt;=&nbsp;'0';&nbsp;wait&nbsp;for&nbsp;100&nbsp;ns;&nbsp;rst_n&nbsp;&lt;=&nbsp;'1';&nbsp;wait&nbsp;for&nbsp;50&nbsp;ns;&nbsp;
+    53: &nbsp; &nbsp;
+    54: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Read&nbsp;all&nbsp;
+    55: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;i&nbsp;in&nbsp;0&nbsp;to&nbsp;23&nbsp;loop&nbsp;rd(to_unsigned(i*4,&nbsp;32));&nbsp;end&nbsp;loop;&nbsp;
+    56: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000100");&nbsp;wr(x"00000100",&nbsp;x"DEADBEEF");&nbsp;
+    57: &nbsp; &nbsp;
+    58: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;ECB&nbsp;encrypt&nbsp;mode&nbsp;
+    59: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000000",&nbsp;x"00000001");&nbsp;
+    60: &nbsp; &nbsp;
+    61: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Load&nbsp;NIST&nbsp;test&nbsp;key&nbsp;
+    62: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000010",&nbsp;x"2B7E1516");&nbsp;
+    63: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000014",&nbsp;x"28AED2A6");&nbsp;
+    64: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"ABF71588");&nbsp;
+    65: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000001C",&nbsp;x"09CF4F3C");&nbsp;
+    66: &nbsp; &nbsp;
+    67: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Encrypt&nbsp;many&nbsp;blocks&nbsp;with&nbsp;diverse&nbsp;data&nbsp;to&nbsp;hit&nbsp;S-box&nbsp;entries&nbsp;
+    68: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"00010203",&nbsp;x"04050607",&nbsp;x"08090A0B",&nbsp;x"0C0D0E0F");&nbsp;
+    69: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"10111213",&nbsp;x"14151617",&nbsp;x"18191A1B",&nbsp;x"1C1D1E1F");&nbsp;
+    70: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"20212223",&nbsp;x"24252627",&nbsp;x"28292A2B",&nbsp;x"2C2D2E2F");&nbsp;
+    71: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"30313233",&nbsp;x"34353637",&nbsp;x"38393A3B",&nbsp;x"3C3D3E3F");&nbsp;
+    72: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"40414243",&nbsp;x"44454647",&nbsp;x"48494A4B",&nbsp;x"4C4D4E4F");&nbsp;
+    73: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"50515253",&nbsp;x"54555657",&nbsp;x"58595A5B",&nbsp;x"5C5D5E5F");&nbsp;
+    74: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"60616263",&nbsp;x"64656667",&nbsp;x"68696A6B",&nbsp;x"6C6D6E6F");&nbsp;
+    75: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"70717273",&nbsp;x"74757677",&nbsp;x"78797A7B",&nbsp;x"7C7D7E7F");&nbsp;
+    76: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"80818283",&nbsp;x"84858687",&nbsp;x"88898A8B",&nbsp;x"8C8D8E8F");&nbsp;
+    77: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"90919293",&nbsp;x"94959697",&nbsp;x"98999A9B",&nbsp;x"9C9D9E9F");&nbsp;
+    78: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"A0A1A2A3",&nbsp;x"A4A5A6A7",&nbsp;x"A8A9AAAB",&nbsp;x"ACADAEAF");&nbsp;
+    79: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"B0B1B2B3",&nbsp;x"B4B5B6B7",&nbsp;x"B8B9BABB",&nbsp;x"BCBDBEBF");&nbsp;
+    80: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"C0C1C2C3",&nbsp;x"C4C5C6C7",&nbsp;x"C8C9CACB",&nbsp;x"CCCDCECF");&nbsp;
+    81: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"D0D1D2D3",&nbsp;x"D4D5D6D7",&nbsp;x"D8D9DADB",&nbsp;x"DCDDDEDF");&nbsp;
+    82: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"E0E1E2E3",&nbsp;x"E4E5E6E7",&nbsp;x"E8E9EAEB",&nbsp;x"ECEDEEEF");&nbsp;
+    83: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"F0F1F2F3",&nbsp;x"F4F5F6F7",&nbsp;x"F8F9FAFB",&nbsp;x"FCFDFEFF");&nbsp;
+    84: &nbsp; &nbsp;
+    85: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Different&nbsp;keys&nbsp;to&nbsp;exercise&nbsp;key&nbsp;expansion&nbsp;
+    86: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000010",&nbsp;x"00000000");&nbsp;wr(x"00000014",&nbsp;x"00000000");&nbsp;
+    87: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"00000000");&nbsp;wr(x"0000001C",&nbsp;x"00000000");&nbsp;
+    88: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"00000000",&nbsp;x"00000000",&nbsp;x"00000000",&nbsp;x"00000000");&nbsp;
+    89: &nbsp; &nbsp;
+    90: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000010",&nbsp;x"FFFFFFFF");&nbsp;wr(x"00000014",&nbsp;x"FFFFFFFF");&nbsp;
+    91: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"FFFFFFFF");&nbsp;wr(x"0000001C",&nbsp;x"FFFFFFFF");&nbsp;
+    92: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"FFFFFFFF",&nbsp;x"FFFFFFFF",&nbsp;x"FFFFFFFF",&nbsp;x"FFFFFFFF");&nbsp;
+    93: &nbsp; &nbsp;
+    94: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000010",&nbsp;x"55555555");&nbsp;wr(x"00000014",&nbsp;x"AAAAAAAA");&nbsp;
+    95: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"33333333");&nbsp;wr(x"0000001C",&nbsp;x"CCCCCCCC");&nbsp;
+    96: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"AAAAAAAA",&nbsp;x"55555555",&nbsp;x"CCCCCCCC",&nbsp;x"33333333");&nbsp;
+    97: &nbsp; &nbsp;
+    98: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Decrypt&nbsp;mode&nbsp;
+    99: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000000",&nbsp;x"00000002");&nbsp;
+   100: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000010",&nbsp;x"2B7E1516");&nbsp;wr(x"00000014",&nbsp;x"28AED2A6");&nbsp;
+   101: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"ABF71588");&nbsp;wr(x"0000001C",&nbsp;x"09CF4F3C");&nbsp;
+   102: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"3925841D",&nbsp;x"02DC09FB",&nbsp;x"DC118597",&nbsp;x"196A0B32");&nbsp;
+   103: &nbsp; &nbsp;
+   104: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;CBC&nbsp;encrypt&nbsp;with&nbsp;IV&nbsp;
+   105: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000040",&nbsp;x"00000000");&nbsp;wr(x"00000044",&nbsp;x"00000000");&nbsp;
+   106: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000048",&nbsp;x"00000000");&nbsp;wr(x"0000004C",&nbsp;x"00000000");&nbsp;
+   107: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000000",&nbsp;x"00000003");&nbsp;&nbsp;--&nbsp;CBC&nbsp;encrypt&nbsp;
+   108: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"6BC1BEE2",&nbsp;x"2E409F96",&nbsp;x"E93D7E11",&nbsp;x"7393172A");&nbsp;
+   109: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"AE2D8A57",&nbsp;x"1E03AC9C",&nbsp;x"9EB76FAC",&nbsp;x"45AF8E51");&nbsp;
+   110: &nbsp; &nbsp;
+   111: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;CBC&nbsp;decrypt&nbsp;
+   112: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000040",&nbsp;x"00000000");&nbsp;wr(x"00000044",&nbsp;x"00000000");&nbsp;
+   113: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000048",&nbsp;x"00000000");&nbsp;wr(x"0000004C",&nbsp;x"00000000");&nbsp;
+   114: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000000",&nbsp;x"00000004");&nbsp;&nbsp;--&nbsp;CBC&nbsp;decrypt&nbsp;
+   115: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;encrypt_block(x"7649ABAC",&nbsp;x"8119B246",&nbsp;x"CEE98E9B",&nbsp;x"12E9197D");&nbsp;
+   116: &nbsp; &nbsp;
+   117: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Walking&nbsp;writes&nbsp;on&nbsp;remaining&nbsp;regs&nbsp;
+   118: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;r&nbsp;in&nbsp;0&nbsp;to&nbsp;21&nbsp;loop&nbsp;
+   119: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(to_unsigned(r*4,&nbsp;32),&nbsp;x"FFFFFFFF");&nbsp;
+   120: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(to_unsigned(r*4,&nbsp;32),&nbsp;x"AAAAAAAA");&nbsp;
+   121: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(to_unsigned(r*4,&nbsp;32),&nbsp;x"00000000");&nbsp;
+   122: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;loop;&nbsp;
+   123: &nbsp; &nbsp;
+   124: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Interrupts&nbsp;
+   125: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000050",&nbsp;x"00000001");&nbsp;&nbsp;--&nbsp;INTR_ENABLE&nbsp;
+   126: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000054",&nbsp;x"00000001");&nbsp;&nbsp;--&nbsp;INTR_TEST&nbsp;
+   127: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"0000004C");&nbsp;
+   128: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000004C",&nbsp;x"00000001");&nbsp;
+   129: &nbsp; &nbsp;
+   130: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Source&nbsp;toggle&nbsp;
+   131: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source&nbsp;&lt;=&nbsp;x"FF";&nbsp;rd(x"00000000");&nbsp;
+   132: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source&nbsp;&lt;=&nbsp;x"AA";&nbsp;rd(x"00000000");&nbsp;
+   133: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source&nbsp;&lt;=&nbsp;x"55";&nbsp;rd(x"00000000");&nbsp;
+   134: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source&nbsp;&lt;=&nbsp;x"00";&nbsp;
+   135: &nbsp; &nbsp;
+   136: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;200&nbsp;ns;&nbsp;
+   137: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;report&nbsp;"tb_max&nbsp;done"&nbsp;severity&nbsp;note;&nbsp;
+   138: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;std.env.finish;&nbsp;
+   139: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   140: &nbsp; end&nbsp;architecture;&nbsp;
+</code></pre>
