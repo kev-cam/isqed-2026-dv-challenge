@@ -1,5 +1,5 @@
 """Auto-generated coverage closure tests (round 1) for warden_timer."""
-# Targeting 5 uncovered signals
+# Targeting 0 uncovered signals
 
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "skeleton_envs"))
