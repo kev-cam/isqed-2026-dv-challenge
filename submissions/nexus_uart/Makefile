@@ -5,7 +5,7 @@ PROJ_ROOT=$(PWD)/../..
 
 VERILOG_SOURCES = $(PROJ_ROOT)/duts/common/dv_common_pkg.sv $(PROJ_ROOT)/duts/nexus_uart/nexus_uart.sv
 TOPLEVEL = nexus_uart
-MODULE = test_vplan,test_coverage_close
+MODULE = test_vplan,test_coverage_close,test_toggle_max
 
 SIM ?= icarus
 
