@@ -553,10 +553,6 @@ module aegis_aes (
     return xtime(xtime(b));
   endfunction
 
-  function automatic logic [31:0] bswap32(input logic [31:0] w);
-    return {w[7:0], w[15:8], w[23:16], w[31:24]};
-  endfunction
-
   function automatic logic [31:0] sub_word(input logic [31:0] w);
     return {sbox_fwd(w[31:24]), sbox_fwd(w[23:16]), sbox_fwd(w[15:8]), sbox_fwd(w[7:0])};
   endfunction
@@ -566,12 +562,12 @@ module aegis_aes (
   endfunction
 
   function automatic logic [7:0] get_rcon(input logic [3:0] idx);
-    case (idx)
-      4'd0: return 8'h01; 4'd1: return 8'h02; 4'd2: return 8'h04; 4'd3: return 8'h08;
-      4'd4: return 8'h10; 4'd5: return 8'h20; 4'd6: return 8'h40; 4'd7: return 8'h80;
-      4'd8: return 8'h1b; 4'd9: return 8'h36;
-      default: return 8'h00;
-    endcase
+    logic [7:0] rom [0:15];
+    rom[0] = 8'h01; rom[1] = 8'h02; rom[2] = 8'h04; rom[3] = 8'h08;
+    rom[4] = 8'h10; rom[5] = 8'h20; rom[6] = 8'h40; rom[7] = 8'h80;
+    rom[8] = 8'h1b; rom[9] = 8'h36; rom[10] = 8'h00; rom[11] = 8'h00;
+    rom[12] = 8'h00; rom[13] = 8'h00; rom[14] = 8'h00; rom[15] = 8'h00;
+    return rom[idx];
   endfunction
 
 
