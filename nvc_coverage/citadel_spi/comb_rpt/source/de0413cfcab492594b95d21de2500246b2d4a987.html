@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NVC code coverage report
+</title>
+  <style>
+   header {
+      padding: 30px;
+      text-align: center;
+      font-size: 35px;
+   }
+   h2 {
+      word-wrap: break-word;
+      width:75%
+   }
+   h3 {
+      word-wrap: break-word;
+      margin-bottom: 0px;
+   }
+   hr {
+      border:none;
+      height: 2px;
+      background: black;
+   }
+   footer{
+      display: table;
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+   }
+   nav {
+      float: left;
+      background-color: #ccc;
+      width: 15%;
+      overflow: auto; 
+      padding: 10px;
+      margin-top: 100px;
+   }
+   table {
+     table-layout: fixed;   }
+   table, th, td {
+     border: 2px solid black;
+     border-collapse: collapse;
+     word-wrap: break-word;
+   }
+   nav details details {
+     margin-left: 1rem;
+   }
+   nav details > a {
+     padding-left: 1.9rem;
+     display: block;
+   }
+   nav summary {
+     display: inline-flex;
+     cursor: pointer;
+     align-items: center;
+   }
+   nav summary::before {
+     content: '▶';
+     font-size: 0.7em;
+     margin-right: 0.4em;
+   }
+   nav details[open] > summary::before {
+     transform: rotate(90deg);
+   }
+   .tabcontent {
+     display: none;
+     padding: 0px 0px;
+     border: 2px solid #ccc;
+     border-top: none;
+     word-wrap: break-word;
+   }
+   .tab {
+     overflow: hidden;
+     border: none;
+     margin-left: 20%;
+     margin-top: 10px;
+   }
+   .tab button.active {
+     background-color: #ccc;
+   }
+   .tab button:hover {
+     background-color: #ddd;
+   }
+   .tab button {
+     background-color: inherit;
+     float: left;
+     margin-left: 20px;
+     border: 2px solid black;
+     cursor: pointer;
+     padding: 14px 16px;
+     font-size: 17px;
+   }
+   .cbg:hover {
+     background-color: #dddddd;
+   }
+   .cbg {
+     background-color: #bbbbbb;
+   }
+   .cbt {
+     margin-top: 8px;
+   }
+   .cbt th {
+     background-color: #bbbbbb;
+     text-align: center;
+    }
+   .cbt td, .cbt th {
+     width:50px;
+     text-align: center;
+    }
+   .cbt td + td, .cbt th + th { width:150px; }
+   .cbt td + td + td, .cbt th + th + th { width:150px; }
+   .cbt td + td + td + td, .cbt th + th + th + th { width:150px; }
+   .percent100 { background-color: #00cc00; }
+   .percent90 { background-color: #e6e600; }
+   .percent80 { background-color: #ff9900; }
+   .percent0 { background-color: #ff0000; }
+   .percentna { background-color: #aaaaaa; }
+   .nav-sel { font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<header>NVC code coverage report
+</header>
+
+<h2 style="text-align: left;">
+   File:&nbsp; tb_combined.vhd
+</h2><pre><code>     0: &nbsp; --&nbsp;Auto-generated&nbsp;comprehensive&nbsp;TB&nbsp;for&nbsp;citadel_spi&nbsp;NVC&nbsp;coverage&nbsp;
+     1: &nbsp; library&nbsp;ieee;&nbsp;use&nbsp;ieee.std_logic_1164.all;&nbsp;use&nbsp;ieee.numeric_std.all;&nbsp;
+     2: &nbsp; library&nbsp;sv2vhdl;&nbsp;use&nbsp;sv2vhdl.sv_display_pkg.all;&nbsp;use&nbsp;sv2vhdl.sv_analog_pkg.all;&nbsp;
+     3: &nbsp; &nbsp;
+     4: &nbsp; entity&nbsp;tb_combined&nbsp;is&nbsp;end&nbsp;entity;&nbsp;
+     5: &nbsp; &nbsp;
+     6: &nbsp; architecture&nbsp;test&nbsp;of&nbsp;tb_combined&nbsp;is&nbsp;
+     7: &nbsp; &nbsp;&nbsp;signal&nbsp;clk&nbsp;:&nbsp;std_logic&nbsp;:=&nbsp;'0';&nbsp;
+     8: &nbsp; &nbsp;&nbsp;signal&nbsp;rst_n&nbsp;:&nbsp;std_logic&nbsp;:=&nbsp;'0';&nbsp;
+     9: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_valid&nbsp;:&nbsp;std_logic&nbsp;:=&nbsp;'0';&nbsp;
+    10: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_ready&nbsp;:&nbsp;std_logic;&nbsp;
+    11: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_d_valid&nbsp;:&nbsp;std_logic;&nbsp;
+    12: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_d_ready&nbsp;:&nbsp;std_logic&nbsp;:=&nbsp;'0';&nbsp;
+    13: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_d_error&nbsp;:&nbsp;std_logic;&nbsp;
+    14: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_opcode&nbsp;:&nbsp;unsigned(2&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;"000";&nbsp;
+    15: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_d_opcode&nbsp;:&nbsp;unsigned(2&nbsp;downto&nbsp;0);&nbsp;
+    16: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_address&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;(others&nbsp;=&gt;&nbsp;'0');&nbsp;
+    17: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_data&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;(others&nbsp;=&gt;&nbsp;'0');&nbsp;
+    18: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_d_data&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;
+    19: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_mask&nbsp;:&nbsp;unsigned(3&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;"1111";&nbsp;
+    20: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_source&nbsp;:&nbsp;unsigned(7&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;(others&nbsp;=&gt;&nbsp;'0');&nbsp;
+    21: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_d_source&nbsp;:&nbsp;unsigned(7&nbsp;downto&nbsp;0);&nbsp;
+    22: &nbsp; &nbsp;&nbsp;signal&nbsp;tl_a_size&nbsp;:&nbsp;unsigned(1&nbsp;downto&nbsp;0)&nbsp;:=&nbsp;"10";&nbsp;
+    23: &nbsp; &nbsp;&nbsp;signal&nbsp;miso_sig&nbsp;:&nbsp;std_logic&nbsp;:=&nbsp;'0';&nbsp;
+    24: &nbsp; &nbsp;
+    25: &nbsp; begin&nbsp;
+    26: &nbsp; &nbsp;&nbsp;clk&nbsp;&lt;=&nbsp;not&nbsp;clk&nbsp;after&nbsp;5&nbsp;ns;&nbsp;
+    27: &nbsp; &nbsp;
+    28: &nbsp; &nbsp;&nbsp;dut:&nbsp;entity&nbsp;work.citadel_spi&nbsp;port&nbsp;map&nbsp;(&nbsp;
+    29: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;clk_i=&gt;clk,&nbsp;rst_ni=&gt;rst_n,&nbsp;
+    30: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_valid_i=&gt;tl_a_valid,&nbsp;tl_a_ready_o=&gt;tl_a_ready,&nbsp;
+    31: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_opcode_i=&gt;tl_a_opcode,&nbsp;tl_a_address_i=&gt;tl_a_address,&nbsp;
+    32: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_data_i=&gt;tl_a_data,&nbsp;tl_a_mask_i=&gt;tl_a_mask,&nbsp;
+    33: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source_i=&gt;tl_a_source,&nbsp;tl_a_size_i=&gt;tl_a_size,&nbsp;
+    34: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_valid_o=&gt;tl_d_valid,&nbsp;tl_d_ready_i=&gt;tl_d_ready,&nbsp;
+    35: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_opcode_o=&gt;tl_d_opcode,&nbsp;tl_d_data_o=&gt;tl_d_data,&nbsp;
+    36: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_d_source_o=&gt;tl_d_source,&nbsp;tl_d_error_o=&gt;tl_d_error&nbsp;
+    37: &nbsp; ,&nbsp;miso_i&nbsp;=&gt;&nbsp;miso_sig);&nbsp;
+    38: &nbsp; &nbsp;
+    39: &nbsp; &nbsp;&nbsp;process&nbsp;
+    40: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;procedure&nbsp;tl_op(opcode&nbsp;:&nbsp;unsigned(2&nbsp;downto&nbsp;0);&nbsp;
+    41: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;addr&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;
+    42: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0))&nbsp;is&nbsp;
+    43: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;begin&nbsp;
+    44: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_d_ready&nbsp;&lt;=&nbsp;'1';&nbsp;
+    45: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_a_valid&nbsp;&lt;=&nbsp;'1';&nbsp;
+    46: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_a_opcode&nbsp;&lt;=&nbsp;opcode;&nbsp;
+    47: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_a_address&nbsp;&lt;=&nbsp;addr;&nbsp;
+    48: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_a_data&nbsp;&lt;=&nbsp;data;&nbsp;
+    49: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;
+    50: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;
+    51: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_a_valid&nbsp;&lt;=&nbsp;'0';&nbsp;
+    52: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;until&nbsp;rising_edge(clk);&nbsp;
+    53: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_d_ready&nbsp;&lt;=&nbsp;'0';&nbsp;
+    54: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;procedure;&nbsp;
+    55: &nbsp; &nbsp;
+    56: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;procedure&nbsp;wr(addr&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0);&nbsp;data&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0))&nbsp;is&nbsp;
+    57: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;begin&nbsp;
+    58: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_op("000",&nbsp;addr,&nbsp;data);&nbsp;
+    59: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;procedure;&nbsp;
+    60: &nbsp; &nbsp;
+    61: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;procedure&nbsp;rd(addr&nbsp;:&nbsp;unsigned(31&nbsp;downto&nbsp;0))&nbsp;is&nbsp;
+    62: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;begin&nbsp;
+    63: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tl_op("100",&nbsp;addr,&nbsp;x"00000000");&nbsp;
+    64: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;procedure;&nbsp;
+    65: &nbsp; &nbsp;&nbsp;begin&nbsp;
+    66: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rst_n&nbsp;&lt;=&nbsp;'0';&nbsp;
+    67: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;100&nbsp;ns;&nbsp;
+    68: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rst_n&nbsp;&lt;=&nbsp;'1';&nbsp;
+    69: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;50&nbsp;ns;&nbsp;
+    70: &nbsp; &nbsp;
+    71: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Read&nbsp;all&nbsp;valid&nbsp;registers&nbsp;
+    72: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000000");&nbsp;&nbsp;--&nbsp;CTRL&nbsp;
+    73: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000004");&nbsp;&nbsp;--&nbsp;STATUS&nbsp;
+    74: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000008");&nbsp;&nbsp;--&nbsp;INTR_STATE&nbsp;
+    75: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"0000000C");&nbsp;&nbsp;--&nbsp;COMMAND&nbsp;
+    76: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000010");&nbsp;&nbsp;--&nbsp;ERROR_ENABLE&nbsp;
+    77: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000014");&nbsp;&nbsp;--&nbsp;CONFIGOPTS&nbsp;
+    78: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000018");&nbsp;&nbsp;--&nbsp;TXDATA&nbsp;
+    79: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"0000001C");&nbsp;&nbsp;--&nbsp;RXDATA&nbsp;
+    80: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000020");&nbsp;&nbsp;--&nbsp;INTR_ENABLE&nbsp;
+    81: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000024");&nbsp;&nbsp;--&nbsp;INTR_TEST&nbsp;
+    82: &nbsp; &nbsp;
+    83: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Walking&nbsp;writes&nbsp;to&nbsp;all&nbsp;registers&nbsp;
+    84: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000000",&nbsp;x"FFFFFFFF");&nbsp;
+    85: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000000",&nbsp;x"55555555");&nbsp;
+    86: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000000",&nbsp;x"AAAAAAAA");&nbsp;
+    87: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000000",&nbsp;x"00000000");&nbsp;
+    88: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000004",&nbsp;x"FFFFFFFF");&nbsp;
+    89: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000004",&nbsp;x"55555555");&nbsp;
+    90: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000004",&nbsp;x"AAAAAAAA");&nbsp;
+    91: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000004",&nbsp;x"00000000");&nbsp;
+    92: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000008",&nbsp;x"FFFFFFFF");&nbsp;
+    93: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000008",&nbsp;x"55555555");&nbsp;
+    94: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000008",&nbsp;x"AAAAAAAA");&nbsp;
+    95: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000008",&nbsp;x"00000000");&nbsp;
+    96: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000000C",&nbsp;x"FFFFFFFF");&nbsp;
+    97: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000000C",&nbsp;x"55555555");&nbsp;
+    98: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000000C",&nbsp;x"AAAAAAAA");&nbsp;
+    99: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000000C",&nbsp;x"00000000");&nbsp;
+   100: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000010",&nbsp;x"FFFFFFFF");&nbsp;
+   101: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000010",&nbsp;x"55555555");&nbsp;
+   102: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000010",&nbsp;x"AAAAAAAA");&nbsp;
+   103: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000010",&nbsp;x"00000000");&nbsp;
+   104: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000014",&nbsp;x"FFFFFFFF");&nbsp;
+   105: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000014",&nbsp;x"55555555");&nbsp;
+   106: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000014",&nbsp;x"AAAAAAAA");&nbsp;
+   107: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000014",&nbsp;x"00000000");&nbsp;
+   108: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"FFFFFFFF");&nbsp;
+   109: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"55555555");&nbsp;
+   110: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"AAAAAAAA");&nbsp;
+   111: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"00000000");&nbsp;
+   112: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000001C",&nbsp;x"FFFFFFFF");&nbsp;
+   113: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000001C",&nbsp;x"55555555");&nbsp;
+   114: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000001C",&nbsp;x"AAAAAAAA");&nbsp;
+   115: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000001C",&nbsp;x"00000000");&nbsp;
+   116: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000020",&nbsp;x"FFFFFFFF");&nbsp;
+   117: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000020",&nbsp;x"55555555");&nbsp;
+   118: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000020",&nbsp;x"AAAAAAAA");&nbsp;
+   119: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000020",&nbsp;x"00000000");&nbsp;
+   120: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000024",&nbsp;x"FFFFFFFF");&nbsp;
+   121: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000024",&nbsp;x"55555555");&nbsp;
+   122: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000024",&nbsp;x"AAAAAAAA");&nbsp;
+   123: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000024",&nbsp;x"00000000");&nbsp;
+   124: &nbsp; &nbsp;
+   125: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Invalid&nbsp;addresses&nbsp;
+   126: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000100");&nbsp;
+   127: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000200");&nbsp;
+   128: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000100",&nbsp;x"DEADBEEF");&nbsp;
+   129: &nbsp; &nbsp;
+   130: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Source&nbsp;toggle&nbsp;
+   131: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source&nbsp;&lt;=&nbsp;x"FF";&nbsp;rd(x"00000000");&nbsp;
+   132: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source&nbsp;&lt;=&nbsp;x"AA";&nbsp;rd(x"00000000");&nbsp;
+   133: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source&nbsp;&lt;=&nbsp;x"55";&nbsp;rd(x"00000000");&nbsp;
+   134: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source&nbsp;&lt;=&nbsp;x"01";&nbsp;rd(x"00000000");&nbsp;
+   135: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source&nbsp;&lt;=&nbsp;x"00";&nbsp;
+   136: &nbsp; &nbsp;
+   137: &nbsp; &nbsp;
+   138: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Configure&nbsp;SPI&nbsp;
+   139: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000014",&nbsp;x"00000004");&nbsp;&nbsp;--&nbsp;CONFIGOPTS&nbsp;
+   140: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000000",&nbsp;x"80000001");&nbsp;&nbsp;--&nbsp;CTRL:&nbsp;spien&nbsp;
+   141: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Send&nbsp;some&nbsp;data&nbsp;
+   142: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"000000A5");&nbsp;
+   143: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"0000005A");&nbsp;
+   144: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000000C",&nbsp;x"00000102");&nbsp;&nbsp;--&nbsp;COMMAND&nbsp;len=2&nbsp;TX&nbsp;
+   145: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;5000&nbsp;ns;&nbsp;
+   146: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000004");&nbsp;
+   147: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"0000001C");&nbsp;
+   148: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Mode&nbsp;change&nbsp;
+   149: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000014",&nbsp;x"00030004");&nbsp;&nbsp;--&nbsp;CPOL+CPHA&nbsp;
+   150: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"000000FF");&nbsp;
+   151: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000000C",&nbsp;x"00000101");&nbsp;
+   152: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;5000&nbsp;ns;&nbsp;
+   153: &nbsp; &nbsp;
+   154: &nbsp; &nbsp;
+   155: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;200&nbsp;ns;&nbsp;
+   156: &nbsp; &nbsp;
+   157: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Read&nbsp;all&nbsp;
+   158: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;i&nbsp;in&nbsp;0&nbsp;to&nbsp;15&nbsp;loop&nbsp;rd(to_unsigned(i*4,&nbsp;32));&nbsp;end&nbsp;loop;&nbsp;
+   159: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000100");&nbsp;wr(x"00000100",&nbsp;x"DEADBEEF");&nbsp;
+   160: &nbsp; &nbsp;
+   161: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;All&nbsp;4&nbsp;SPI&nbsp;modes&nbsp;(CPOL/CPHA&nbsp;combinations)&nbsp;
+   162: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;mode&nbsp;in&nbsp;0&nbsp;to&nbsp;3&nbsp;loop&nbsp;
+   163: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;CONFIGOPTS:&nbsp;clkdiv=4&nbsp;+&nbsp;cpol/cpha&nbsp;
+   164: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000014",&nbsp;to_unsigned(4&nbsp;+&nbsp;(mode&nbsp;*&nbsp;16#10000#),&nbsp;32));&nbsp;
+   165: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000000",&nbsp;x"80000001");&nbsp;&nbsp;--&nbsp;CTRL:&nbsp;spien&nbsp;
+   166: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"000000A5");&nbsp;&nbsp;--&nbsp;TXDATA&nbsp;
+   167: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"0000005A");&nbsp;
+   168: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"000000FF");&nbsp;
+   169: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000000C",&nbsp;x"00000103");&nbsp;&nbsp;--&nbsp;COMMAND&nbsp;len=3&nbsp;TX&nbsp;
+   170: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;miso_sig&nbsp;&lt;=&nbsp;'1';&nbsp;
+   171: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;5000&nbsp;ns;&nbsp;
+   172: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;miso_sig&nbsp;&lt;=&nbsp;'0';&nbsp;
+   173: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000004");&nbsp;
+   174: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rd(x"0000001C");&nbsp;rd(x"0000001C");&nbsp;
+   175: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;loop;&nbsp;
+   176: &nbsp; &nbsp;
+   177: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Different&nbsp;clkdiv&nbsp;values&nbsp;
+   178: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;d&nbsp;in&nbsp;0&nbsp;to&nbsp;7&nbsp;loop&nbsp;
+   179: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000014",&nbsp;to_unsigned(d,&nbsp;32));&nbsp;
+   180: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"00000077");&nbsp;
+   181: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000000C",&nbsp;x"00000101");&nbsp;
+   182: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;2000&nbsp;ns;&nbsp;
+   183: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;loop;&nbsp;
+   184: &nbsp; &nbsp;
+   185: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Multi-CS:&nbsp;try&nbsp;different&nbsp;CS&nbsp;lines&nbsp;
+   186: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000014",&nbsp;x"01000004");&nbsp;&nbsp;--&nbsp;CSID=1&nbsp;
+   187: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"00000088");&nbsp;
+   188: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000000C",&nbsp;x"00000101");&nbsp;
+   189: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;2000&nbsp;ns;&nbsp;
+   190: &nbsp; &nbsp;
+   191: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;CSAAT&nbsp;(CS&nbsp;active&nbsp;across&nbsp;transactions)&nbsp;
+   192: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000014",&nbsp;x"02000004");&nbsp;&nbsp;--&nbsp;CSAAT=1&nbsp;
+   193: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"00000099");&nbsp;
+   194: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000000C",&nbsp;x"00000101");&nbsp;
+   195: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;2000&nbsp;ns;&nbsp;
+   196: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"000000BB");&nbsp;
+   197: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000000C",&nbsp;x"00000101");&nbsp;
+   198: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;2000&nbsp;ns;&nbsp;
+   199: &nbsp; &nbsp;
+   200: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Read&nbsp;direction&nbsp;
+   201: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000014",&nbsp;x"00000004");&nbsp;
+   202: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;miso_sig&nbsp;&lt;=&nbsp;'1';&nbsp;
+   203: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000000C",&nbsp;x"00000201");&nbsp;&nbsp;--&nbsp;COMMAND&nbsp;RX&nbsp;
+   204: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;5000&nbsp;ns;&nbsp;
+   205: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"0000001C");&nbsp;
+   206: &nbsp; &nbsp;
+   207: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Bidir&nbsp;
+   208: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000018",&nbsp;x"000000CC");&nbsp;
+   209: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"0000000C",&nbsp;x"00000301");&nbsp;&nbsp;--&nbsp;COMMAND&nbsp;BIDIR&nbsp;
+   210: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;5000&nbsp;ns;&nbsp;
+   211: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"0000001C");&nbsp;
+   212: &nbsp; &nbsp;
+   213: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Walking&nbsp;writes&nbsp;on&nbsp;regs&nbsp;
+   214: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;r&nbsp;in&nbsp;0&nbsp;to&nbsp;9&nbsp;loop&nbsp;
+   215: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(to_unsigned(r*4,&nbsp;32),&nbsp;x"FFFFFFFF");&nbsp;
+   216: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(to_unsigned(r*4,&nbsp;32),&nbsp;x"AAAAAAAA");&nbsp;
+   217: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(to_unsigned(r*4,&nbsp;32),&nbsp;x"00000000");&nbsp;
+   218: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;loop;&nbsp;
+   219: &nbsp; &nbsp;
+   220: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Interrupts&nbsp;
+   221: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000020",&nbsp;x"FFFFFFFF");&nbsp;&nbsp;--&nbsp;INTR_ENABLE&nbsp;
+   222: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000024",&nbsp;x"FFFFFFFF");&nbsp;&nbsp;--&nbsp;INTR_TEST&nbsp;
+   223: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;rd(x"00000008");&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;INTR_STATE&nbsp;
+   224: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000008",&nbsp;x"FFFFFFFF");&nbsp;&nbsp;--&nbsp;W1C&nbsp;
+   225: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Per-bit&nbsp;
+   226: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;b&nbsp;in&nbsp;0&nbsp;to&nbsp;5&nbsp;loop&nbsp;
+   227: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000024",&nbsp;to_unsigned(2**b,&nbsp;32));&nbsp;
+   228: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wr(x"00000008",&nbsp;to_unsigned(2**b,&nbsp;32));&nbsp;
+   229: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;loop;&nbsp;
+   230: &nbsp; &nbsp;
+   231: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;--&nbsp;Source&nbsp;toggle&nbsp;
+   232: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source&nbsp;&lt;=&nbsp;x"FF";&nbsp;rd(x"00000000");&nbsp;
+   233: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source&nbsp;&lt;=&nbsp;x"AA";&nbsp;rd(x"00000000");&nbsp;
+   234: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source&nbsp;&lt;=&nbsp;x"55";&nbsp;rd(x"00000000");&nbsp;
+   235: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;tl_a_source&nbsp;&lt;=&nbsp;x"00";&nbsp;
+   236: &nbsp; &nbsp;
+   237: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;for&nbsp;500&nbsp;ns;&nbsp;
+   238: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;report&nbsp;"tb_combined&nbsp;done"&nbsp;severity&nbsp;note;&nbsp;
+   239: &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;std.env.finish;&nbsp;
+   240: &nbsp; &nbsp;&nbsp;end&nbsp;process;&nbsp;
+   241: &nbsp; end&nbsp;architecture;&nbsp;
+</code></pre>

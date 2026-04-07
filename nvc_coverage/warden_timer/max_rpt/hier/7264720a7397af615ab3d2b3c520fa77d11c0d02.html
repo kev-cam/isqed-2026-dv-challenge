@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NVC code coverage report
+</title>
+  <style>
+   header {
+      padding: 30px;
+      text-align: center;
+      font-size: 35px;
+   }
+   h2 {
+      word-wrap: break-word;
+      width:75%
+   }
+   h3 {
+      word-wrap: break-word;
+      margin-bottom: 0px;
+   }
+   hr {
+      border:none;
+      height: 2px;
+      background: black;
+   }
+   footer{
+      display: table;
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+   }
+   nav {
+      float: left;
+      background-color: #ccc;
+      width: 15%;
+      overflow: auto; 
+      padding: 10px;
+      margin-top: 100px;
+   }
+   table {
+     table-layout: fixed;   }
+   table, th, td {
+     border: 2px solid black;
+     border-collapse: collapse;
+     word-wrap: break-word;
+   }
+   nav details details {
+     margin-left: 1rem;
+   }
+   nav details > a {
+     padding-left: 1.9rem;
+     display: block;
+   }
+   nav summary {
+     display: inline-flex;
+     cursor: pointer;
+     align-items: center;
+   }
+   nav summary::before {
+     content: '▶';
+     font-size: 0.7em;
+     margin-right: 0.4em;
+   }
+   nav details[open] > summary::before {
+     transform: rotate(90deg);
+   }
+   .tabcontent {
+     display: none;
+     padding: 0px 0px;
+     border: 2px solid #ccc;
+     border-top: none;
+     word-wrap: break-word;
+   }
+   .tab {
+     overflow: hidden;
+     border: none;
+     margin-left: 20%;
+     margin-top: 10px;
+   }
+   .tab button.active {
+     background-color: #ccc;
+   }
+   .tab button:hover {
+     background-color: #ddd;
+   }
+   .tab button {
+     background-color: inherit;
+     float: left;
+     margin-left: 20px;
+     border: 2px solid black;
+     cursor: pointer;
+     padding: 14px 16px;
+     font-size: 17px;
+   }
+   .cbg:hover {
+     background-color: #dddddd;
+   }
+   .cbg {
+     background-color: #bbbbbb;
+   }
+   .cbt {
+     margin-top: 8px;
+   }
+   .cbt th {
+     background-color: #bbbbbb;
+     text-align: center;
+    }
+   .cbt td, .cbt th {
+     width:50px;
+     text-align: center;
+    }
+   .cbt td + td, .cbt th + th { width:150px; }
+   .cbt td + td + td, .cbt th + th + th { width:150px; }
+   .cbt td + td + td + td, .cbt th + th + th + th { width:150px; }
+   .percent100 { background-color: #00cc00; }
+   .percent90 { background-color: #e6e600; }
+   .percent80 { background-color: #ff9900; }
+   .percent0 { background-color: #ff0000; }
+   .percentna { background-color: #aaaaaa; }
+   .nav-sel { font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<header>NVC code coverage report
+</header>
+
+<nav>
+<b>Hierarchy:</b><br>
+<details open>
+<summary><a href="../index.html">WORK</a></summary>
+<details open>
+<summary><a href="5c9d49a3ca1dbcc1076d171db47cde81b6c7e9b0.html">TB_MAX</a>
+</summary>
+<details open>
+<summary><a href="863637be5959cb1295839f544faac74f3dc71406.html">DUT</a>
+</summary>
+<a href="682036cc3dcbf3c4e9bc8f82a410386377253d28.html">SV_OR_IVL_43</a>
+<a href="93a3b2bd61c3ea2e19cbb150ab00e0f5761f9a14.html">SV_AND_IVL_45</a>
+<a href="591ba5d7ff37a4361ca8a948189ae0ea1fd82c35.html">SV_OR_IVL_55</a>
+<a href="a8f44e22c0beb5c79507273e72bfd3a4c77fdb47.html">SV_AND_IVL_57</a>
+<a href="7761e4e4e7f2243a791ce07c956862bab0061184.html">SV_AND_IVL_63</a>
+<a href="457897ac3a02177f4c207e4a665f86925b84da78.html">SV_AND_IVL_89</a>
+<a href="7264720a7397af615ab3d2b3c520fa77d11c0d02.html" class="nav-sel">SV_AND_IVL_97</a>
+<a href="f79c35098e05403ec9ea3e5dee7d94fceac62098.html">SV_AND_IVL_103</a>
+<a href="abd88913881ec4ef11a92393f2c50881411203c5.html">SV_AND_IVL_107</a>
+<a href="ccd7d8df3df61ac08e4d2ed66169e7fe06b84451.html">SV_AND_IVL_113</a>
+<a href="854e0a08caaa263bfec365630512a87da2e0d58c.html">SV_AND_IVL_123</a>
+<a href="e4efc9f48f5685d7d4cfcb293f011f798bf4d12c.html">SV_AND_IVL_131</a>
+<a href="87eb851c5cd0fe137045d8dac776728e4bacda75.html">SV_AND_IVL_139</a>
+<a href="17ec24500daec23e2a1b8f631798db676245bb34.html">SV_AND_IVL_147</a>
+</details>
+</details>
+</details>
+</nav>
+
+<h2 style="margin-left: 20%;">
+   Instance:&nbsp;WORK.TB_MAX.DUT.SV_AND_IVL_97
+</h2>
+
+<h2 style="margin-left: 20%;">
+   File:&nbsp; <a href="../source/.html"></a>
+</h2>
+
+<h2 style="margin-left: 20%;">
+  Current Instance:
+</h2>
+
+<table id="cur_inst_table" style="width:75%;margin-left:20%;margin-right:auto;"> 
+  <tr style="height:40px">
+    <th class="cbg" onclick="sortTable(0, &quot;cur_inst_table&quot;)" style="width:30%">Instance</th>
+    <th class="cbg" onclick="sortTable(1, &quot;cur_inst_table&quot;)"  style="width:8%">Statement</th>
+    <th class="cbg" onclick="sortTable(2, &quot;cur_inst_table&quot;)"  style="width:8%">Branch</th>
+    <th class="cbg" onclick="sortTable(3, &quot;cur_inst_table&quot;)"  style="width:8%">Toggle</th>
+    <th class="cbg" onclick="sortTable(4, &quot;cur_inst_table&quot;)"  style="width:8%">Expression</th>
+    <th class="cbg" onclick="sortTable(5, &quot;cur_inst_table&quot;)"  style="width:8%">FSM state</th>
+    <th class="cbg" onclick="sortTable(6, &quot;cur_inst_table&quot;)"  style="width:8%">Functional</th>
+    <th class="cbg" onclick="sortTable(7, &quot;cur_inst_table&quot;)"  style="width:8%">Average</th>
+  </tr>
+  <tr>
+    <td><a href="7264720a7397af615ab3d2b3c520fa77d11c0d02.html">WORK.TB_MAX.DUT.SV_AND_IVL_97</a></td>
+    <td class="percentna">N.A.</td>
+    <td class="percentna">N.A.</td>
+    <td class="percentna">N.A.</td>
+    <td class="percentna">N.A.</td>
+    <td class="percentna">N.A.</td>
+    <td class="percentna">N.A.</td>
+    <td class="percentna">N.A.</td>
+  </tr>
+</table>
+
+<h2 style="margin-left: 20%;">
+  Details:
+</h2>
+
+<div class="tab">   <button class="tablinks" onclick="selectCoverage(event, 'Statement')" id="defaultOpen">Statement</button>
+   <button class="tablinks" style="margin-left:10px;" onclick="selectCoverage(event, 'Branch')">Branch</button>
+   <button class="tablinks" style="margin-left:10px;" onclick="selectCoverage(event, 'Toggle')">Toggle</button>
+   <button class="tablinks" style="margin-left:10px;" onclick="selectCoverage(event, 'Expression')">Expression</button>
+   <button class="tablinks" style="margin-left:10px;" onclick="selectCoverage(event, 'FSM_state')">FSM state</button>
+   <button class="tablinks" style="margin-left:10px;" onclick="selectCoverage(event, 'Functional')">Functional</button>
+</div>
+
+<div id="Statement" class="tabcontent" style="width:68.5%;margin-left:20%; margin-right:auto; margin-top:10px; border: 2px solid black;">
+  <section style="background-color:#ffcccc;">
+ <h2>Uncovered statements:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+  <section style="background-color:#d6eaf8;">
+ <h2>Excluded statements:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+  <section style="background-color:#ccffcc;">
+ <h2>Covered statements:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+</div>
+<div id="Branch" class="tabcontent" style="width:68.5%;margin-left:20%; margin-right:auto; margin-top:10px; border: 2px solid black;">
+  <section style="background-color:#ffcccc;">
+ <h2>Uncovered branches:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+  <section style="background-color:#d6eaf8;">
+ <h2>Excluded branches:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+  <section style="background-color:#ccffcc;">
+ <h2>Covered branches:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+</div>
+<div id="Toggle" class="tabcontent" style="width:68.5%;margin-left:20%; margin-right:auto; margin-top:10px; border: 2px solid black;">
+  <section style="background-color:#ffcccc;">
+ <h2>Uncovered toggles:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+  <section style="background-color:#d6eaf8;">
+ <h2>Excluded toggles:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+  <section style="background-color:#ccffcc;">
+ <h2>Covered toggles:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+</div>
+<div id="Expression" class="tabcontent" style="width:68.5%;margin-left:20%; margin-right:auto; margin-top:10px; border: 2px solid black;">
+  <section style="background-color:#ffcccc;">
+ <h2>Uncovered expressions:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+  <section style="background-color:#d6eaf8;">
+ <h2>Excluded expressions:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+  <section style="background-color:#ccffcc;">
+ <h2>Covered expressions:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+</div>
+<div id="FSM_state" class="tabcontent" style="width:68.5%;margin-left:20%; margin-right:auto; margin-top:10px; border: 2px solid black;">
+  <section style="background-color:#ffcccc;">
+ <h2>Uncovered FSM states:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+  <section style="background-color:#d6eaf8;">
+ <h2>Excluded FSM states:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+  <section style="background-color:#ccffcc;">
+ <h2>Covered FSM states:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+</div>
+<div id="Functional" class="tabcontent" style="width:68.5%;margin-left:20%; margin-right:auto; margin-top:10px; border: 2px solid black;">
+  <section style="background-color:#ffcccc;">
+ <h2>Uncovered functional coverage:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+  <section style="background-color:#d6eaf8;">
+ <h2>Excluded functional coverage:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+  <section style="background-color:#ccffcc;">
+ <h2>Covered functional coverage:</h2>
+  <div style="padding:0px 10px;">
+  </div>
+  </section>
+
+</div>
+<script>
+   function selectCoverage(evt, coverageType) {
+      var i, tabcontent, tablinks;
+      tabcontent = document.getElementsByClassName("tabcontent");
+      for (i = 0; i < tabcontent.length; i++) {
+         tabcontent[i].style.display = "none";
+      }
+      tablinks = document.getElementsByClassName("tablinks");
+      for (i = 0; i < tablinks.length; i++) {
+         tablinks[i].className = tablinks[i].className.replace(" active", "");
+      }
+      document.getElementById(coverageType).style.display = "block";
+      evt.currentTarget.className += " active";
+   }
+   function GetExclude(excludeCmd) {
+      navigator.clipboard.writeText(excludeCmd);
+   }
+   function getCellValue (tr, n) {
+      let v = tr.getElementsByTagName("TD")[n];
+      v = parseInt(v.innerHTML.split("%")[0]);
+      if (isNaN(v)) {
+         v = -1;
+      }
+      return v;
+   }
+   function sortTable(n, tableId) {
+     const table = document.getElementById(tableId);
+     const rows = Array.from(table.querySelectorAll('tr:nth-child(n+2)'));
+     rows.sort((a, b) => {
+       const left = getCellValue(this.ascending ? a : b, n);
+       const right = getCellValue(this.ascending ? b : a, n);
+       if (!isNaN(left) && !isNaN(right)) {
+         return left - right;
+       } else {
+         return left.localeCompare(right);
+       }
+     });
+     rows.forEach(tr => table.appendChild(tr));
+     this.ascending = !this.ascending;
+   }
+   document.getElementById("defaultOpen").click();
+</script>
+<footer>   <p> NVC version: 1.19-devel </p>
+   <p> Generated on: Tue Apr  7 01:08:08 2026
+ </p>
+</footer>
+</body>
+</html>
