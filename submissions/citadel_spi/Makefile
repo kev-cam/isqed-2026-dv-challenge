@@ -5,7 +5,7 @@ PROJ_ROOT=$(PWD)/../..
 
 VERILOG_SOURCES = $(PROJ_ROOT)/duts/common/dv_common_pkg.sv $(PROJ_ROOT)/duts/citadel_spi/citadel_spi.sv
 TOPLEVEL = citadel_spi
-MODULE = test_vplan
+MODULE = test_vplan,test_auto_round1,test_auto_round2
 
 SIM ?= icarus
 
