@@ -3,7 +3,7 @@ PWD=$(shell pwd)
 PROJ_ROOT=$(PWD)/../..
 VERILOG_SOURCES = $(PROJ_ROOT)/duts/common/dv_common_pkg.sv $(PROJ_ROOT)/duts/rampart_i2c/rampart_i2c.sv
 TOPLEVEL = rampart_i2c
-MODULE = test_vplan,test_coverage_close
+MODULE = test_vplan,test_coverage_close,test_protocol
 SIM ?= icarus
 ifeq ($(SIM),icarus)
   COMPILE_ARGS = -g2012
