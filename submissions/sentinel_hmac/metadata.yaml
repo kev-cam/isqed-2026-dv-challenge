@@ -1,0 +1,5 @@
+team_name: "kev-cam"
+task_id: "1.2"
+dut_id: "sentinel_hmac"
+simulator: "verilator"
+timestamp: "2026-04-07T00:22:25Z"
