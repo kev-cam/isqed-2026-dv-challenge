@@ -72,6 +72,23 @@ begin
     << signal dut.tl_wdata       : unsigned(31 downto 0) >>  <= force (others => '1');
     << signal dut.tl_addr        : unsigned(7 downto 0) >>   <= force (others => '1');
     wait for 50 ns;
+    -- Phase 2: alternating bit pattern
+    << signal dut.state_q        : unsigned(127 downto 0) >> <= force x"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+    << signal dut.latched_data   : unsigned(127 downto 0) >> <= force x"55555555555555555555555555555555";
+    << signal dut.latched_iv     : unsigned(127 downto 0) >> <= force x"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+    << signal dut.latched_key    : unsigned(127 downto 0) >> <= force x"55555555555555555555555555555555";
+    << signal dut.current_rk     : unsigned(127 downto 0) >> <= force x"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+    << signal dut.tl_rdata       : unsigned(31 downto 0) >>  <= force x"AAAAAAAA";
+    << signal dut.tl_wdata       : unsigned(31 downto 0) >>  <= force x"55555555";
+    wait for 50 ns;
+    << signal dut.state_q        : unsigned(127 downto 0) >> <= force x"55555555555555555555555555555555";
+    << signal dut.latched_data   : unsigned(127 downto 0) >> <= force x"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+    << signal dut.latched_iv     : unsigned(127 downto 0) >> <= force x"55555555555555555555555555555555";
+    << signal dut.latched_key    : unsigned(127 downto 0) >> <= force x"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+    << signal dut.current_rk     : unsigned(127 downto 0) >> <= force x"55555555555555555555555555555555";
+    << signal dut.tl_rdata       : unsigned(31 downto 0) >>  <= force x"55555555";
+    << signal dut.tl_wdata       : unsigned(31 downto 0) >>  <= force x"AAAAAAAA";
+    wait for 50 ns;
     << signal dut.state_q        : unsigned(127 downto 0) >> <= release;
     << signal dut.latched_data   : unsigned(127 downto 0) >> <= release;
     << signal dut.latched_iv     : unsigned(127 downto 0) >> <= release;
